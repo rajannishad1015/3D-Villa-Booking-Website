@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Scene Configuration Schema",
+  "type": "object",
+  "required": [
+    "version",
+    "renderer",
+    "lightingPresets",
+    "postProcessing",
+    "gpuTiers",
+    "cameraRig"
+  ]
+}

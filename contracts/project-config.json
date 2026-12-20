@@ -1,0 +1,63 @@
+{
+  "$schema": "./schemas/project-config.schema.json",
+  "projectId": "luxury-modern-villa-3d",
+  "projectName": "Luxury Modern Villa \u2014 3D Interactive Web Experience",
+  "documentationVersion": "1.0.0",
+  "phase": "STAGE_3_FRONTEND_IMPLEMENTATION",
+  "activeAssetVersion": "1.1.1",
+  "repositoryTopology": {
+    "mode": "SINGLE_MONOREPO",
+    "adrRef": "ADR-005"
+  },
+  "assetDeliveryStrategy": {
+    "mode": "MODULAR_CHUNKED_GLB",
+    "chunks": [
+      "villa_exterior_shell.glb",
+      "villa_environment_backdrop.glb",
+      "villa_interior_ground.glb",
+      "villa_interior_first.glb",
+      "villa_interior_terrace.glb"
+    ],
+    "adrRef": "ADR-002"
+  },
+  "scaleAuthority": {
+    "mode": "HERO_PROPORTIONS",
+    "canonicalMetricFootprintMeters": {
+      "lotWidth": 34.0,
+      "lotDepth": 28.0,
+      "villaWidth": 24.0,
+      "villaDepth": 15.5,
+      "groundFloorHeight": 3.8,
+      "firstFloorHeight": 3.4,
+      "terracePavilionHeight": 3.2
+    },
+    "referenceConceptAreaSqFt": {
+      "groundFloor": 1250,
+      "firstFloor": 1100,
+      "terraceFloor": 650,
+      "total": 3000
+    },
+    "adrRef": "ADR-003"
+  },
+  "interactionMode": {
+    "primary": "GUIDED_CURATED_TOUR",
+    "optionalFreeRoam": false,
+    "adrRef": "ADR-001"
+  },
+  "featureFlags": {
+    "backendEnabled": false,
+    "databaseEnabled": false,
+    "authenticationEnabled": false,
+    "dayTwilightToggle": true,
+    "explodedSofaInspector": true,
+    "animatedGarageAndDoors": true,
+    "interactiveFloorPlan": true,
+    "stylizedUnbrandedVehicles": false
+  },
+  "humanApprovalGates": {
+    "requireApprovalForDecisionLock": true,
+    "requireApprovalAfterBlenderPreviewRenders": true,
+    "requireApprovalForContractBreakingChange": true,
+    "requireApprovalBeforeProductionDeploy": true
+  }
+}

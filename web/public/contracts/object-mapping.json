@@ -1,0 +1,229 @@
+{
+  "$schema": "./schemas/object-mapping.schema.json",
+  "version": "1.0.0",
+  "contractRef": "docs/06_ASSET_HANDOFF/ASSET_CONTRACT.md",
+  "zones": [
+    {
+      "zoneId": "ZONE_EXTERIOR_HERO",
+      "label": "Exterior Hero",
+      "floor": "EXTERIOR",
+      "cameraNode": "CAM_Exterior_Hero",
+      "targetNode": "TARGET_Exterior_Hero",
+      "linkedUiComponent": "UI_CMP_HeroOverlay",
+      "orbitLimits": {
+        "minPolarDeg": 55,
+        "maxPolarDeg": 86,
+        "minAzimuthDeg": -45,
+        "maxAzimuthDeg": 45,
+        "minDistanceM": 12,
+        "maxDistanceM": 32
+      }
+    },
+    {
+      "zoneId": "ZONE_POOL_DECK",
+      "label": "Infinity Pool & Lounge",
+      "floor": "GROUND",
+      "cameraNode": "CAM_Pool_Deck",
+      "targetNode": "TARGET_Pool_Deck",
+      "linkedUiComponent": "UI_CMP_NavigationHUD",
+      "orbitLimits": {
+        "minPolarDeg": 60,
+        "maxPolarDeg": 88,
+        "minAzimuthDeg": -60,
+        "maxAzimuthDeg": 60,
+        "minDistanceM": 4,
+        "maxDistanceM": 16
+      }
+    },
+    {
+      "zoneId": "ZONE_LIVING_ROOM",
+      "label": "Living Room",
+      "floor": "GROUND",
+      "cameraNode": "CAM_Interior_Living",
+      "targetNode": "TARGET_Interior_Living",
+      "linkedUiComponent": "UI_CMP_InteractiveFloorPlan",
+      "orbitLimits": {
+        "minPolarDeg": 68,
+        "maxPolarDeg": 98,
+        "minAzimuthDeg": -75,
+        "maxAzimuthDeg": 75,
+        "minDistanceM": 2.2,
+        "maxDistanceM": 7.5
+      }
+    },
+    {
+      "zoneId": "ZONE_KITCHEN_DINING",
+      "label": "Kitchen & Dining",
+      "floor": "GROUND",
+      "cameraNode": "CAM_Interior_KitchenDining",
+      "targetNode": "TARGET_Interior_KitchenDining",
+      "linkedUiComponent": "UI_CMP_InteractiveFloorPlan",
+      "orbitLimits": {
+        "minPolarDeg": 68,
+        "maxPolarDeg": 96,
+        "minAzimuthDeg": -65,
+        "maxAzimuthDeg": 65,
+        "minDistanceM": 2.0,
+        "maxDistanceM": 6.5
+      }
+    },
+    {
+      "zoneId": "ZONE_MASTER_BEDROOM",
+      "label": "First Floor Master Suite",
+      "floor": "FIRST",
+      "cameraNode": "CAM_Interior_MasterBed",
+      "targetNode": "TARGET_Interior_MasterBed",
+      "linkedUiComponent": "UI_CMP_InteractiveFloorPlan",
+      "orbitLimits": {
+        "minPolarDeg": 68,
+        "maxPolarDeg": 96,
+        "minAzimuthDeg": -70,
+        "maxAzimuthDeg": 70,
+        "minDistanceM": 2.2,
+        "maxDistanceM": 6.5
+      }
+    },
+    {
+      "zoneId": "ZONE_TERRACE_PAVILION",
+      "label": "Terrace Lounge",
+      "floor": "TERRACE",
+      "cameraNode": "CAM_Terrace_Pavilion",
+      "targetNode": "TARGET_Terrace_Pavilion",
+      "linkedUiComponent": "UI_CMP_InteractiveFloorPlan",
+      "orbitLimits": {
+        "minPolarDeg": 58,
+        "maxPolarDeg": 88,
+        "minAzimuthDeg": -90,
+        "maxAzimuthDeg": 90,
+        "minDistanceM": 3.0,
+        "maxDistanceM": 12.0
+      }
+    },
+    {
+      "zoneId": "ZONE_ARCHITECTURAL_OVERVIEW",
+      "label": "Architectural Overview",
+      "floor": "ALL",
+      "cameraNode": "CAM_Overview_Aerial",
+      "targetNode": "TARGET_Overview_Aerial",
+      "linkedUiComponent": "UI_CMP_NavigationHUD",
+      "orbitLimits": {
+        "minPolarDeg": 25,
+        "maxPolarDeg": 75,
+        "minAzimuthDeg": -180,
+        "maxAzimuthDeg": 180,
+        "minDistanceM": 18,
+        "maxDistanceM": 48
+      }
+    }
+  ],
+  "hotspots": [
+    {
+      "hotspotId": "HS_MARBLE_FACADE",
+      "blenderEmpty": "HOTSPOT_Arch_MarblePillar",
+      "raycastProxy": "INT_Arch_MarblePillar",
+      "zoneId": "ZONE_EXTERIOR_HERO",
+      "focusCamera": "CAM_Detail_Facade",
+      "focusTarget": "TARGET_Detail_Facade",
+      "linkedUiComponent": "UI_CMP_HotspotInspector",
+      "materialRefs": [
+        "MAT_Marble_CalacattaWhite",
+        "MAT_Emissive_WarmLED_3000K"
+      ]
+    },
+    {
+      "hotspotId": "HS_LIVING_SOFA",
+      "blenderEmpty": "HOTSPOT_Living_SofaMain",
+      "raycastProxy": "INT_Living_SofaMain",
+      "zoneId": "ZONE_LIVING_ROOM",
+      "focusCamera": "CAM_Detail_Sofa",
+      "focusTarget": "TARGET_Detail_Sofa",
+      "linkedUiComponent": "UI_CMP_ComponentShowcasePanel",
+      "linkedAnimation": "ANIM_Sofa_ExplodeView",
+      "subcomponentNodes": [
+        "MESH_Sofa_Frame",
+        "MESH_Sofa_Legs",
+        "MESH_Sofa_SeatCushions",
+        "MESH_Sofa_BackCushions",
+        "MESH_Sofa_ArmrestLeft",
+        "MESH_Sofa_ArmrestRight"
+      ],
+      "materialRefs": [
+        "MAT_Fabric_WarmLinen",
+        "MAT_Wood_WalnutSatin"
+      ]
+    },
+    {
+      "hotspotId": "HS_GARAGE_DOOR",
+      "blenderEmpty": "HOTSPOT_Garage_MainDoor",
+      "raycastProxy": "INT_Garage_MainDoor",
+      "zoneId": "ZONE_EXTERIOR_HERO",
+      "focusCamera": "CAM_Detail_Garage",
+      "focusTarget": "TARGET_Detail_Garage",
+      "linkedUiComponent": "UI_CMP_HotspotInspector",
+      "linkedAnimation": "ANIM_GarageDoor_Open",
+      "materialRefs": [
+        "MAT_Wood_TeakSlats"
+      ]
+    },
+    {
+      "hotspotId": "HS_SLIDING_GLASS",
+      "blenderEmpty": "HOTSPOT_Living_SlidingGlass",
+      "raycastProxy": "INT_Living_SlidingGlass",
+      "zoneId": "ZONE_POOL_DECK",
+      "focusCamera": "CAM_Pool_Deck",
+      "focusTarget": "TARGET_Living_SlidingGlass",
+      "linkedUiComponent": "UI_CMP_HotspotInspector",
+      "linkedAnimation": "ANIM_SlidingGlass_Open",
+      "materialRefs": [
+        "MAT_Glass_ArchitecturalClear",
+        "MAT_Metal_AnodizedBronze"
+      ]
+    },
+    {
+      "hotspotId": "HS_INFINITY_POOL",
+      "blenderEmpty": "HOTSPOT_Pool_WaterEdge",
+      "raycastProxy": "INT_Pool_WaterPlane",
+      "zoneId": "ZONE_POOL_DECK",
+      "focusCamera": "CAM_Pool_Deck",
+      "focusTarget": "TARGET_Pool_Deck",
+      "linkedUiComponent": "UI_CMP_HotspotInspector",
+      "materialRefs": [
+        "MAT_Water_InfinityPool",
+        "MAT_Marble_TerraceGloss"
+      ]
+    },
+    {
+      "hotspotId": "HS_LIGHTING_SYSTEM",
+      "blenderEmpty": "HOTSPOT_Living_Chandelier",
+      "raycastProxy": "INT_Living_Chandelier",
+      "zoneId": "ZONE_LIVING_ROOM",
+      "focusCamera": "CAM_Interior_Living",
+      "focusTarget": "TARGET_Interior_Living",
+      "linkedUiComponent": "UI_CMP_HotspotInspector",
+      "materialRefs": [
+        "MAT_Metal_BrushedBrass",
+        "MAT_Emissive_WarmLED_3000K"
+      ]
+    }
+  ],
+  "animations": [
+    {
+      "clipName": "ANIM_GarageDoor_Open",
+      "triggerType": "TOGGLE_CLICK",
+      "playMode": "PING_PONG",
+      "defaultState": "CLOSED"
+    },
+    {
+      "clipName": "ANIM_SlidingGlass_Open",
+      "triggerType": "TOGGLE_CLICK",
+      "playMode": "PING_PONG",
+      "defaultState": "CLOSED"
+    },
+    {
+      "clipName": "ANIM_Sofa_ExplodeView",
+      "triggerType": "INSPECTOR_TOGGLE",
+      "playMode": "PING_PONG",
+      "defaultState": "ASSEMBLED"
+    }
+  ]
+}

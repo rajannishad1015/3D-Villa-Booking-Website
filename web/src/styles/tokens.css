@@ -1,0 +1,99 @@
+/* AUTO-GENERATED FROM contracts/design-tokens.json — DO NOT EDIT MANUALLY */
+@import "tailwindcss";
+
+:root {
+  --color-brand-palette-warm-ivory: #F3E5D0;
+  --color-brand-palette-amber-wood: #C88A4B;
+  --color-brand-palette-deep-charcoal: #1C1E22;
+  --color-brand-palette-warm-slate: #585A60;
+  --color-brand-palette-twilight-navy: #26334D;
+  --color-brand-palette-botanical-olive: #6C7D47;
+  --color-surfaces-canvas-backdrop: #0B0E14;
+  --color-surfaces-hud-glass-primary: rgba(15, 18, 24, 0.72);
+  --color-surfaces-hud-glass-elevated: rgba(22, 26, 35, 0.86);
+  --color-surfaces-hud-border-subtle: rgba(243, 229, 208, 0.14);
+  --color-surfaces-hud-border-active: rgba(200, 138, 75, 0.65);
+  --color-surfaces-scrim-gradient-top: linear-gradient(180deg, rgba(11,14,20,0.78) 0%, rgba(11,14,20,0) 100%);
+  --color-surfaces-scrim-gradient-bottom: linear-gradient(0deg, rgba(11,14,20,0.85) 0%, rgba(11,14,20,0) 100%);
+  --color-text-primary: #F7F3EC;
+  --color-text-secondary: #C9C5BC;
+  --color-text-muted: #8E939E;
+  --color-text-accent-gold: #E2B47A;
+  --color-text-inverse: #121418;
+  --color-semantic-success: #5B9A6E;
+  --color-semantic-warning: #D99B43;
+  --color-semantic-error: #D45B5B;
+  --color-semantic-info: #6A94C8;
+  --font-display: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --space-unit-px: 4;
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-xxl: 3rem;
+  --space-hud-safe-inset-desktop: 2rem;
+  --space-hud-safe-inset-mobile: 1rem;
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+  --z-canvas3-d: 0;
+  --z-hotspot-pins: 10;
+  --z-scrim-overlay: 20;
+  --z-hud-navigation: 30;
+  --z-floor-plan-panel: 40;
+  --z-inspector-drawer: 50;
+  --z-hero-overlay: 60;
+  --z-loading-screen: 90;
+  --z-critical-error-modal: 100;
+  --dur-ms-micro: 160;
+  --dur-ms-ui-transition: 320;
+  --dur-ms-drawer-slide: 420;
+  --dur-ms-camera-flight-short: 1200;
+  --dur-ms-camera-flight-long: 2200;
+  --ease-ui-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-camera-smooth: cubic-bezier(0.37, 0, 0.23, 1);
+  --ease-reduced-motion-fallback: linear;
+  --type-display-hero-desktop: 3.5rem;
+  --type-display-hero-mobile: 2.125rem;
+  --type-display-hero-lh: 1.08;
+  --type-display-hero-ls: 0.06em;
+  --type-display-hero-weight: 500;
+  --type-heading-lg-desktop: 2rem;
+  --type-heading-lg-mobile: 1.5rem;
+  --type-heading-lg-lh: 1.2;
+  --type-heading-lg-ls: 0.04em;
+  --type-heading-lg-weight: 500;
+  --type-heading-md-desktop: 1.25rem;
+  --type-heading-md-mobile: 1.125rem;
+  --type-heading-md-lh: 1.3;
+  --type-heading-md-ls: 0.03em;
+  --type-heading-md-weight: 600;
+  --type-label-caps-desktop: 0.75rem;
+  --type-label-caps-mobile: 0.6875rem;
+  --type-label-caps-lh: 1.4;
+  --type-label-caps-ls: 0.14em;
+  --type-label-caps-weight: 600;
+  --type-body-md-desktop: 0.9375rem;
+  --type-body-md-mobile: 0.875rem;
+  --type-body-md-lh: 1.6;
+  --type-body-md-ls: 0.01em;
+  --type-body-md-weight: 400;
+  --type-caption-desktop: 0.75rem;
+  --type-caption-mobile: 0.75rem;
+  --type-caption-lh: 1.4;
+  --type-caption-ls: 0.02em;
+  --type-caption-weight: 400;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body, #root { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: var(--color-surfaces-canvas-backdrop); color: var(--color-text-primary); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+.font-display { font-family: var(--font-display); }
+.font-mono { font-family: var(--font-mono); }
+.hud-glass { background: var(--color-surfaces-hud-glass-primary); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid var(--color-surfaces-hud-border-subtle); }
+.hud-glass-elevated { background: var(--color-surfaces-hud-glass-elevated); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid var(--color-surfaces-hud-border-subtle); }
+:focus-visible { outline: 2px solid var(--color-text-accent-gold); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; } }

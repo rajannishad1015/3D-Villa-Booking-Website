@@ -1,0 +1,421 @@
+{
+  "schemaVersion": "1.0.0",
+  "assetVersion": "1.1.1",
+  "exportedAt": "2026-12-20T14:47:09Z",
+  "blenderVersion": "5.3.1",
+  "deliveryMode": "MODULAR_CHUNKED_GLB",
+  "files": [
+    {
+      "role": "EXTERIOR_SHELL",
+      "path": "artifacts/blender_exports/v1.1.1/villa_exterior_shell.glb",
+      "sha256": "e63a5f61c59f6ebf646d13f61ac8995bf9d1d4959995348938f72268be1e0f60",
+      "sizeBytes": 3191956
+    },
+    {
+      "role": "INTERIOR_GROUND",
+      "path": "artifacts/blender_exports/v1.1.1/villa_interior_ground.glb",
+      "sha256": "bdcdfb7abb0fb44f7998a5e2cefa9b0f654ce6e51b0f9faab1bbab880308aa96",
+      "sizeBytes": 1756256
+    },
+    {
+      "role": "INTERIOR_FIRST",
+      "path": "artifacts/blender_exports/v1.1.1/villa_interior_first.glb",
+      "sha256": "6e42c9e42dd6f59fd9fb0b597d7d241b2336180dc6119db98e5ff1b88b1b2e09",
+      "sizeBytes": 1294236
+    },
+    {
+      "role": "INTERIOR_TERRACE",
+      "path": "artifacts/blender_exports/v1.1.1/villa_interior_terrace.glb",
+      "sha256": "f72f22b4f0262d5d1d930789c5c4e236b04fdf9ac79498611ee2d722f1e55169",
+      "sizeBytes": 1264768
+    },
+    {
+      "role": "MASTER_SCENE",
+      "path": "artifacts/blender_exports/v1.1.1/villa_environment_backdrop.glb",
+      "sha256": "2ffcbf25715c5290e33233753399c8706743e4d2f2ccab85afcd224bd19f8120",
+      "sizeBytes": 5405772
+    },
+    {
+      "role": "PREVIEW_RENDER",
+      "path": "artifacts/blender_exports/v1.1.1/previews/CAM_Detail_Sofa.png",
+      "sha256": "7a737028538d13f76d7f3941f00d1b043bcf583c0f1627fdb8fb6913fd47cdb3",
+      "sizeBytes": 2632958
+    },
+    {
+      "role": "PREVIEW_RENDER",
+      "path": "artifacts/blender_exports/v1.1.1/previews/CAM_Exterior_Hero.png",
+      "sha256": "3747246e257225e64973ba24d2e7f1c829786a95732dd5997fa90191e16d077e",
+      "sizeBytes": 829290
+    },
+    {
+      "role": "PREVIEW_RENDER",
+      "path": "artifacts/blender_exports/v1.1.1/previews/CAM_Interior_KitchenDining.png",
+      "sha256": "b430197a087b82b4c44f5793f0b34bdbfd1182c946c6682d82bdec408b24470f",
+      "sizeBytes": 2551601
+    },
+    {
+      "role": "PREVIEW_RENDER",
+      "path": "artifacts/blender_exports/v1.1.1/previews/CAM_Interior_Living.png",
+      "sha256": "a57368b6bf93cb5020ed95ed42cb54a818c1f60fce754d01594053d803d01bbe",
+      "sizeBytes": 2509254
+    },
+    {
+      "role": "PREVIEW_RENDER",
+      "path": "artifacts/blender_exports/v1.1.1/previews/CAM_Interior_MasterBed.png",
+      "sha256": "30643e30c49f0f0ea321659f9b77fb45500e293b21419467b0334b290e79920d",
+      "sizeBytes": 2548265
+    },
+    {
+      "role": "PREVIEW_RENDER",
+      "path": "artifacts/blender_exports/v1.1.1/previews/CAM_Overview_Aerial.png",
+      "sha256": "1fc58c276ca8d0b9ca5b2393f901aaace198382d20c11a867caac0e8b58a1f5d",
+      "sizeBytes": 918066
+    },
+    {
+      "role": "PREVIEW_RENDER",
+      "path": "artifacts/blender_exports/v1.1.1/previews/CAM_Pool_Deck.png",
+      "sha256": "33b7b65cceeec32e556a810d46962fba75824988f8b50c69f4b4f1433a07c3f5",
+      "sizeBytes": 3012809
+    },
+    {
+      "role": "PREVIEW_RENDER",
+      "path": "artifacts/blender_exports/v1.1.1/previews/CAM_Terrace_Pavilion.png",
+      "sha256": "023a1b5d34ddaaf95fb770bb625346157f8bafae1c19a4436737a49ad83c5522",
+      "sizeBytes": 2672932
+    }
+  ],
+  "metrics": {
+    "triangleCount": 100694,
+    "meshCount": 196,
+    "drawCallEstimate": 113,
+    "materialCount": 17,
+    "estimatedVramMB": 78.28,
+    "boundingBoxMeters": {
+      "width": 630.0,
+      "height": 69.17,
+      "depth": 630.0
+    }
+  },
+  "coordinateSystem": {
+    "upAxis": "+Y",
+    "units": "meters",
+    "originPolicy": "World (0,0,0) at ground pool deck elevation; Ground FFL = +0.45m; front facade faces Blender -Y (WebGL +Z)."
+  },
+  "cameras": [
+    {
+      "name": "CAM_Detail_Facade",
+      "targetEmpty": "TARGET_Detail_Facade",
+      "fovVerticalDeg": 35.0,
+      "near": 0.1,
+      "far": 600.0
+    },
+    {
+      "name": "CAM_Detail_Garage",
+      "targetEmpty": "TARGET_Detail_Garage",
+      "fovVerticalDeg": 40.0,
+      "near": 0.1,
+      "far": 600.0
+    },
+    {
+      "name": "CAM_Detail_Sofa",
+      "targetEmpty": "TARGET_Detail_Sofa",
+      "fovVerticalDeg": 38.0,
+      "near": 0.1,
+      "far": 600.0
+    },
+    {
+      "name": "CAM_Exterior_Hero",
+      "targetEmpty": "TARGET_Exterior_Hero",
+      "fovVerticalDeg": 39.6,
+      "near": 0.1,
+      "far": 600.0
+    },
+    {
+      "name": "CAM_Interior_KitchenDining",
+      "targetEmpty": "TARGET_Interior_KitchenDining",
+      "fovVerticalDeg": 48.0,
+      "near": 0.1,
+      "far": 600.0
+    },
+    {
+      "name": "CAM_Interior_Living",
+      "targetEmpty": "TARGET_Interior_Living",
+      "fovVerticalDeg": 48.0,
+      "near": 0.1,
+      "far": 600.0
+    },
+    {
+      "name": "CAM_Interior_MasterBed",
+      "targetEmpty": "TARGET_Interior_MasterBed",
+      "fovVerticalDeg": 46.0,
+      "near": 0.1,
+      "far": 600.0
+    },
+    {
+      "name": "CAM_Overview_Aerial",
+      "targetEmpty": "TARGET_Overview_Aerial",
+      "fovVerticalDeg": 36.0,
+      "near": 0.1,
+      "far": 600.0
+    },
+    {
+      "name": "CAM_Pool_Deck",
+      "targetEmpty": "TARGET_Pool_Deck",
+      "fovVerticalDeg": 42.0,
+      "near": 0.1,
+      "far": 600.0
+    },
+    {
+      "name": "CAM_Terrace_Pavilion",
+      "targetEmpty": "TARGET_Terrace_Pavilion",
+      "fovVerticalDeg": 45.0,
+      "near": 0.1,
+      "far": 600.0
+    }
+  ],
+  "animations": [
+    {
+      "name": "ANIM_GarageDoor_Open",
+      "durationSec": 2.0,
+      "fps": 30,
+      "mode": "ping_pong",
+      "affectedNodes": [
+        "MESH_Garage_MainDoor"
+      ]
+    },
+    {
+      "name": "ANIM_SlidingGlass_Open",
+      "durationSec": 1.8,
+      "fps": 30,
+      "mode": "ping_pong",
+      "affectedNodes": [
+        "MESH_Living_SlidingGlass_PanelA",
+        "MESH_Living_SlidingGlass_PanelB"
+      ]
+    },
+    {
+      "name": "ANIM_Sofa_ExplodeView",
+      "durationSec": 2.2,
+      "fps": 30,
+      "mode": "ping_pong",
+      "affectedNodes": [
+        "MESH_Sofa_Frame",
+        "MESH_Sofa_Legs",
+        "MESH_Sofa_SeatCushions",
+        "MESH_Sofa_BackCushions",
+        "MESH_Sofa_ArmrestLeft",
+        "MESH_Sofa_ArmrestRight"
+      ]
+    }
+  ],
+  "interactiveElements": [
+    {
+      "nodeName": "INT_Arch_MarblePillar",
+      "type": "raycast_target",
+      "linkedHotspot": "HS_MARBLE_FACADE"
+    },
+    {
+      "nodeName": "HOTSPOT_Arch_MarblePillar",
+      "type": "hotspot_anchor",
+      "linkedHotspot": "HS_MARBLE_FACADE"
+    },
+    {
+      "nodeName": "INT_Living_SofaMain",
+      "type": "raycast_target",
+      "linkedHotspot": "HS_LIVING_SOFA",
+      "linkedAnimation": "ANIM_Sofa_ExplodeView"
+    },
+    {
+      "nodeName": "HOTSPOT_Living_SofaMain",
+      "type": "hotspot_anchor",
+      "linkedHotspot": "HS_LIVING_SOFA",
+      "linkedAnimation": "ANIM_Sofa_ExplodeView"
+    },
+    {
+      "nodeName": "INT_Garage_MainDoor",
+      "type": "raycast_target",
+      "linkedHotspot": "HS_GARAGE_DOOR",
+      "linkedAnimation": "ANIM_GarageDoor_Open"
+    },
+    {
+      "nodeName": "HOTSPOT_Garage_MainDoor",
+      "type": "hotspot_anchor",
+      "linkedHotspot": "HS_GARAGE_DOOR",
+      "linkedAnimation": "ANIM_GarageDoor_Open"
+    },
+    {
+      "nodeName": "INT_Living_SlidingGlass",
+      "type": "raycast_target",
+      "linkedHotspot": "HS_SLIDING_GLASS",
+      "linkedAnimation": "ANIM_SlidingGlass_Open"
+    },
+    {
+      "nodeName": "HOTSPOT_Living_SlidingGlass",
+      "type": "hotspot_anchor",
+      "linkedHotspot": "HS_SLIDING_GLASS",
+      "linkedAnimation": "ANIM_SlidingGlass_Open"
+    },
+    {
+      "nodeName": "INT_Pool_WaterPlane",
+      "type": "raycast_target",
+      "linkedHotspot": "HS_INFINITY_POOL"
+    },
+    {
+      "nodeName": "HOTSPOT_Pool_WaterEdge",
+      "type": "hotspot_anchor",
+      "linkedHotspot": "HS_INFINITY_POOL"
+    },
+    {
+      "nodeName": "INT_Living_Chandelier",
+      "type": "raycast_target",
+      "linkedHotspot": "HS_LIGHTING_SYSTEM"
+    },
+    {
+      "nodeName": "HOTSPOT_Living_Chandelier",
+      "type": "hotspot_anchor",
+      "linkedHotspot": "HS_LIGHTING_SYSTEM"
+    }
+  ],
+  "materials": [
+    {
+      "name": "MAT_Marble_CalacattaWhite",
+      "workflow": "metallic_roughness",
+      "extensionsUsed": [],
+      "textures": [
+        "tex_marble_calacatta_bc.png",
+        "tex_marble_calacatta_orm.png",
+        "tex_marble_calacatta_nrm.png"
+      ]
+    },
+    {
+      "name": "MAT_Marble_TerraceGloss",
+      "workflow": "metallic_roughness",
+      "extensionsUsed": [],
+      "textures": [
+        "tex_terrace_gloss_bc.png",
+        "tex_terrace_gloss_orm.png",
+        "tex_terrace_gloss_nrm.png"
+      ]
+    },
+    {
+      "name": "MAT_Wood_TeakSlats",
+      "workflow": "metallic_roughness",
+      "extensionsUsed": [],
+      "textures": [
+        "tex_wood_teak_bc.png",
+        "tex_wood_teak_orm.png",
+        "tex_wood_teak_nrm.png"
+      ]
+    },
+    {
+      "name": "MAT_Wood_WalnutSatin",
+      "workflow": "metallic_roughness",
+      "extensionsUsed": [],
+      "textures": [
+        "tex_wood_walnut_bc.png",
+        "tex_wood_walnut_orm.png",
+        "tex_wood_walnut_nrm.png"
+      ]
+    },
+    {
+      "name": "MAT_Wood_PalmBark",
+      "workflow": "metallic_roughness",
+      "extensionsUsed": [],
+      "textures": []
+    },
+    {
+      "name": "MAT_Metal_AnodizedBronze",
+      "workflow": "metallic_roughness",
+      "extensionsUsed": [],
+      "textures": []
+    },
+    {
+      "name": "MAT_Metal_BrushedBrass",
+      "workflow": "metallic_roughness",
+      "extensionsUsed": [],
+      "textures": []
+    },
+    {
+      "name": "MAT_Fabric_WarmLinen",
+      "workflow": "metallic_roughness",
+      "extensionsUsed": [],
+      "textures": [
+        "tex_fabric_linen_bc.png",
+        "tex_fabric_linen_orm.png",
+        "tex_fabric_linen_nrm.png"
+      ]
+    },
+    {
+      "name": "MAT_Glass_ArchitecturalClear",
+      "workflow": "metallic_roughness",
+      "extensionsUsed": [],
+      "textures": []
+    },
+    {
+      "name": "MAT_Water_InfinityPool",
+      "workflow": "metallic_roughness",
+      "extensionsUsed": [],
+      "textures": [
+        "tex_water_ripples_nrm.png"
+      ]
+    },
+    {
+      "name": "MAT_Pool_BasinSlate",
+      "workflow": "metallic_roughness",
+      "extensionsUsed": [],
+      "textures": []
+    },
+    {
+      "name": "MAT_Emissive_WarmLED_3000K",
+      "workflow": "emissive_only",
+      "extensionsUsed": [],
+      "textures": []
+    },
+    {
+      "name": "MAT_Foliage_TropicalPalm",
+      "workflow": "metallic_roughness",
+      "extensionsUsed": [],
+      "textures": [
+        "tex_tropical_palm_frond_rgba.png"
+      ]
+    },
+    {
+      "name": "MAT_Env_GardenLawn",
+      "workflow": "metallic_roughness",
+      "extensionsUsed": [],
+      "textures": [
+        "tex_env_lawn_bc.png",
+        "tex_env_lawn_nrm.png"
+      ]
+    },
+    {
+      "name": "MAT_Env_MountainRock",
+      "workflow": "metallic_roughness",
+      "extensionsUsed": [],
+      "textures": [
+        "tex_env_mountain_bc.png",
+        "tex_env_mountain_orm.png",
+        "tex_env_mountain_nrm.png"
+      ]
+    },
+    {
+      "name": "MAT_Env_DarkPebbles",
+      "workflow": "metallic_roughness",
+      "extensionsUsed": [],
+      "textures": [
+        "tex_env_pebble_bc.png",
+        "tex_env_pebble_nrm.png"
+      ]
+    },
+    {
+      "name": "MAT_Env_CypressFoliage",
+      "workflow": "metallic_roughness",
+      "extensionsUsed": [],
+      "textures": []
+    }
+  ],
+  "knownLimitations": [
+    "Patch release v1.1.1 fixes the front-left walkway/pebble-bed alignment (all 10 front pavers, corner landing stone, 11 left pavers, 13 bollards, and shrubs sit strictly inside the curbed L-shaped dark pebble bed; zero overflow onto lawn) AND upgrades mountains to 3 sweeping natural coastal/alpine tiers with 1024x1024 elevation-mapped rock PBR textures (moss -> granite cliff -> pale crest).",
+    "Immutable v1.0.0 and v1.1.0 release folders remain untouched."
+  ]
+}

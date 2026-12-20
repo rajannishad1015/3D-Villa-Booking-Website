@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Component Registry Schema",
+  "type": "object",
+  "required": [
+    "version",
+    "components"
+  ],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "domain",
+          "owner",
+          "priority",
+          "status",
+          "specPath",
+          "dependsOn"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^(3D_MOD|3D_ASM|UI_CMP)_[A-Za-z0-9]+$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "domain": {
+            "type": "string",
+            "enum": [
+              "3D_MODULE",
+              "3D_ASSEMBLY",
+              "UI_COMPONENT"
+            ]
+          },
+          "owner": {
+            "type": "string",
+            "enum": [
+              "AGENT_1",
+              "AGENT_2"
+            ]
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "P0",
+              "P1",
+              "P2"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "DRAFT",
+              "SPECIFIED",
+              "IN_PROGRESS",
+              "BUILT",
+              "VERIFIED"
+            ]
+          },
+          "specPath": {
+            "type": "string"
+          },
+          "dependsOn": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "$schema": "./schemas/scene-configuration.schema.json",
+  "version": "1.0.0",
+  "renderer": {
+    "antialias": true,
+    "powerPreference": "high-performance",
+    "outputColorSpace": "srgb",
+    "toneMapping": "ACESFilmicToneMapping",
+    "toneMappingExposure": {
+      "twilight": 1.05,
+      "daylight": 1.15
+    },
+    "shadowMapType": "PCFSoftShadowMap"
+  },
+  "lightingPresets": {
+    "twilight": {
+      "hdriAsset": "env/twilight_bluehour_1k.hdr",
+      "environmentIntensity": 0.45,
+      "keyLightColor": "#8CA6D9",
+      "keyLightIntensity": 0.65,
+      "emissiveBloomIntensity": 1.15,
+      "coveLedEmissiveStrength": 2.4
+    },
+    "daylight": {
+      "hdriAsset": "env/clear_coastal_day_1k.hdr",
+      "environmentIntensity": 0.95,
+      "keyLightColor": "#FFF3DE",
+      "keyLightIntensity": 2.2,
+      "emissiveBloomIntensity": 0.25,
+      "coveLedEmissiveStrength": 0.6
+    }
+  },
+  "postProcessing": {
+    "selectiveBloom": {
+      "enabledOnTiers": [
+        "HIGH",
+        "MEDIUM"
+      ],
+      "luminanceThreshold": 1.1,
+      "luminanceSmoothing": 0.25,
+      "mipmapBlur": true
+    },
+    "smaa": {
+      "enabledOnTiers": [
+        "HIGH"
+      ]
+    }
+  },
+  "gpuTiers": {
+    "HIGH": {
+      "maxPixelRatio": 2.0,
+      "shadowMapSize": 2048,
+      "planarReflectionResolution": 512,
+      "postProcessingEnabled": true,
+      "targetFps": 60
+    },
+    "MEDIUM": {
+      "maxPixelRatio": 1.5,
+      "shadowMapSize": 1024,
+      "planarReflectionResolution": 256,
+      "postProcessingEnabled": true,
+      "targetFps": 45
+    },
+    "LOW": {
+      "maxPixelRatio": 1.0,
+      "shadowMapSize": 0,
+      "planarReflectionResolution": 0,
+      "postProcessingEnabled": false,
+      "targetFps": 30
+    },
+    "FALLBACK_STATIC": {
+      "trigger": "NO_WEBGL_OR_SOFTWARE_RASTERIZER",
+      "fallbackImagePath": "artifacts/blender_exports/v1.0.0/previews/CAM_Exterior_Hero.png"
+    }
+  },
+  "cameraRig": {
+    "defaultZoneId": "ZONE_EXTERIOR_HERO",
+    "dampingFactor": 0.06,
+    "flightDurationMs": 1600,
+    "mobileFovBoostDeg": 8.0,
+    "reducedMotionInstantCut": true
+  }
+}

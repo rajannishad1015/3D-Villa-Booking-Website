@@ -1,0 +1,47 @@
+{
+  "assetVersion": "1.1.1",
+  "inspectedAt": "2026-12-20T14:47:37.774Z",
+  "passed": true,
+  "totalGlbNodes": 234,
+  "totalGlbCameras": 10,
+  "totalGlbAnimations": 3,
+  "totalGlbMaterials": 17,
+  "palmAlphaMode": "MASK",
+  "verifiedCounts": {
+    "cameras": 10,
+    "targets": 11,
+    "hotspots": 6,
+    "proxies": 6,
+    "sofaSubcomponents": 6,
+    "animations": 3,
+    "sha256VerifiedFiles": 13
+  },
+  "missing": {
+    "cameras": [],
+    "targets": [],
+    "hotspots": [],
+    "proxies": [],
+    "sofaSubcomponents": [],
+    "animations": [],
+    "hashMismatches": []
+  },
+  "materials": {
+    "MAT_Metal_AnodizedBronze": "OPAQUE",
+    "MAT_Marble_CalacattaWhite": "OPAQUE",
+    "MAT_Glass_ArchitecturalClear": "BLEND",
+    "MAT_Wood_WalnutSatin": "OPAQUE",
+    "MAT_Wood_TeakSlats": "OPAQUE",
+    "MAT_Wood_PalmBark": "OPAQUE",
+    "MAT_Foliage_TropicalPalm": "MASK",
+    "MAT_Marble_TerraceGloss": "OPAQUE",
+    "MAT_Pool_BasinSlate": "OPAQUE",
+    "MAT_Water_InfinityPool": "BLEND",
+    "MAT_Metal_BrushedBrass": "OPAQUE",
+    "MAT_Emissive_WarmLED_3000K": "OPAQUE",
+    "MAT_Fabric_WarmLinen": "OPAQUE",
+    "MAT_Env_CypressFoliage": "OPAQUE",
+    "MAT_Env_GardenLawn": "OPAQUE",
+    "MAT_Env_MountainRock": "OPAQUE",
+    "MAT_Env_DarkPebbles": "OPAQUE"
+  }
+}

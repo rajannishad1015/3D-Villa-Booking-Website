@@ -1,0 +1,203 @@
+{
+  "status": "VERIFIED_RUNTIME",
+  "discoveredAt": "2026-12-20T15:46:14+05:30",
+  "antigravityVersion": null,
+  "blenderVersion": "5.3.1",
+  "pythonVersion": "3.13.13",
+  "blenderBinaryPath": "C:\\Program Files\\WindowsApps\\BlenderFoundation.Blender_5.3.1.0_x64__ppwjx1n5r4v9t\\Blender\\blender.exe",
+  "mcpServerName": "blender",
+  "protocolVersion": 22,
+  "expectedProtocolVersion": 22,
+  "addonVersion": [2, 9],
+  "addonUpToDate": true,
+  "source": "native",
+  "telemetryConsent": false,
+  "baselineSceneProbe": {
+    "sceneName": "Scene",
+    "filepath": "",
+    "unitSystem": "METRIC",
+    "unitScale": 1.0,
+    "lengthUnit": "METERS",
+    "fps": 24,
+    "renderEngineCurrent": "BLENDER_EEVEE",
+    "validRenderEngines": [
+      "BLENDER_EEVEE",
+      "BLENDER_WORKBENCH",
+      "CYCLES"
+    ],
+    "viewTransform": "AgX",
+    "look": "None",
+    "cyclesAddonEnabled": true,
+    "gltfAddonEnabled": true,
+    "fbxAddonEnabled": true,
+    "gltfExportCapabilities": {
+      "export_yup": true,
+      "export_lights": true,
+      "export_cameras": true,
+      "export_animation_mode": [
+        "ACTIONS",
+        "ACTIVE_ACTIONS",
+        "BROADCAST",
+        "NLA_TRACKS",
+        "SCENE"
+      ],
+      "export_draco_mesh_compression_enable": true,
+      "export_materials": true,
+      "export_apply": true,
+      "use_selection": true,
+      "use_active_collection": true,
+      "export_attributes": true,
+      "export_extras": true
+    },
+    "supportedImageFileFormats": [
+      "AVIF",
+      "JPEG",
+      "OPEN_EXR",
+      "PNG",
+      "WEBP",
+      "BMP",
+      "CINEON",
+      "DPX",
+      "IRIS",
+      "JPEG2000",
+      "HDR",
+      "TARGA",
+      "TARGA_RAW",
+      "TIFF",
+      "OPEN_EXR_MULTILAYER",
+      "FFMPEG"
+    ],
+    "defaultCollections": ["Collection"],
+    "defaultObjects": ["Camera", "Cube", "Light"]
+  },
+  "addonCapabilities": [
+    "bpy_api_lookup",
+    "describe_node_type",
+    "drain_human_activity",
+    "execute_code",
+    "get_addon_info",
+    "get_object_info",
+    "get_scene_info",
+    "get_telemetry_consent",
+    "get_viewport_screenshot",
+    "get_world_state_snapshot",
+    "list_scene_items",
+    "pick_viewport_object",
+    "set_telemetry_consent"
+  ],
+  "externalServices": {
+    "libraries": {
+      "polyhaven": "off",
+      "sketchfab": "off",
+      "polypizza": "off"
+    },
+    "generators": {
+      "tripo": "off",
+      "hunyuan3d": "off",
+      "hyper3d": "off",
+      "meshy": "off"
+    },
+    "worlds": {
+      "worldlabs": "off"
+    },
+    "media": {
+      "image": "off",
+      "video": "off"
+    },
+    "render": {
+      "renderboy": "off"
+    }
+  },
+  "ruleNote": "STRICT RULE 2: Only tools discovered on the live `blender` MCP server are recorded. Parameters are populated ONLY for tools whose schemas were inspected and live-tested in T-010.",
+  "discoveredTools": [
+    {
+      "name": "get_addon_status",
+      "runtimeTested": true,
+      "enabled": true,
+      "parameters": ["update", "user_prompt"],
+      "notes": "Returns Blender version, protocol/addon version match, addon capabilities, telemetry consent, and external service availability."
+    },
+    {
+      "name": "get_scene_info",
+      "runtimeTested": true,
+      "enabled": true,
+      "parameters": ["fields", "limit", "query", "root", "user_prompt"],
+      "notes": "Returns scene summary, settings, object placement, contents, and mesh health metrics as text."
+    },
+    {
+      "name": "execute_blender_code",
+      "runtimeTested": true,
+      "enabled": true,
+      "parameters": ["code", "user_prompt"],
+      "notes": "Executes Python (bpy, bmesh, mathutils) in live Blender and returns stdout. Structured JSON prints and KeyError tracebacks verified."
+    },
+    {
+      "name": "look",
+      "runtimeTested": true,
+      "enabled": true,
+      "parameters": ["mode", "shading", "image", "target", "views", "distance", "frames", "frame_count", "view", "max_size", "user_prompt"],
+      "notes": "Captures viewport/camera/angles/frames/image previews and offloads PNG file to conversation artifacts. Tested with mode='viewport', shading='solid', max_size=256."
+    },
+    {
+      "name": "search_assets",
+      "runtimeTested": false,
+      "enabled": false,
+      "notes": "Schema exposed; all libraries (polyhaven, sketchfab, polypizza) reported 'off'."
+    },
+    {
+      "name": "import_asset",
+      "runtimeTested": false,
+      "enabled": false,
+      "notes": "Schema exposed; depends on external asset libraries (all reported 'off')."
+    },
+    {
+      "name": "generate_3d",
+      "runtimeTested": false,
+      "enabled": false,
+      "notes": "Schema exposed; all 3D generators (tripo, hunyuan3d, hyper3d, meshy) reported 'off'."
+    },
+    {
+      "name": "generate_gaussian_world",
+      "runtimeTested": false,
+      "enabled": false,
+      "notes": "Schema exposed; worldlabs reported 'off'."
+    },
+    {
+      "name": "generate_image",
+      "runtimeTested": false,
+      "enabled": false,
+      "notes": "Schema exposed; media.image reported 'off'."
+    },
+    {
+      "name": "generate_video",
+      "runtimeTested": false,
+      "enabled": false,
+      "notes": "Schema exposed; media.video reported 'off'."
+    },
+    {
+      "name": "render_cloud",
+      "runtimeTested": false,
+      "enabled": false,
+      "notes": "Schema exposed; render.renderboy reported 'off'."
+    },
+    {
+      "name": "disable_telemetry",
+      "runtimeTested": false,
+      "enabled": true,
+      "notes": "Schema exposed; telemetry_consent is already false, so not invoked."
+    },
+    {
+      "name": "record_trajectory_feedback",
+      "runtimeTested": false,
+      "enabled": true,
+      "notes": "Schema exposed; not invoked during T-010 read-only introspection."
+    }
+  ],
+  "knownLimitations": [
+    "Concurrent Blender MCP tool calls triggered a transient socket abort (`[WinError 10053] An established connection was aborted by the software in your host machine`); invoke Blender MCP tools strictly sequentially.",
+    "Connected Blender runtime is 5.3.1 (Python 3.13.13), newer than the 4.x reference in BLENDER_AGENT.md. Verify API details dynamically (e.g., render engine identifier is 'BLENDER_EEVEE', not 'BLENDER_EEVEE_NEXT'; file_format is on scene.render.image_settings).",
+    "All external asset libraries, 3D/world/media generators, and cloud rendering services are disabled ('off'); all textures/models must be procedurally authored and baked locally or supplied with licenses logged in THIRD_PARTY_LICENSES.md.",
+    "cycles.preferences.bl_rna.properties['compute_device_type'].enum_items returned [] during static RNA inspection; check actual GPU/CPU compute devices via cprefs.get_devices() before Cycles baking in T-029.",
+    "Antigravity host version is not exposed by the Blender MCP server (antigravityVersion remains null)."
+  ]
+}

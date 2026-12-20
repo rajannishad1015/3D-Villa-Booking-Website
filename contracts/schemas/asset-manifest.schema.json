@@ -1,0 +1,311 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Blender Export Asset Manifest Schema",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "assetVersion",
+    "exportedAt",
+    "blenderVersion",
+    "files",
+    "metrics",
+    "coordinateSystem",
+    "cameras",
+    "animations",
+    "interactiveElements",
+    "materials"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "assetVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "exportedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "blenderVersion": {
+      "type": "string"
+    },
+    "deliveryMode": {
+      "type": "string",
+      "enum": [
+        "SINGLE_UNIFIED_GLB",
+        "MODULAR_CHUNKED_GLB"
+      ]
+    },
+    "files": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "role",
+          "path",
+          "sha256",
+          "sizeBytes"
+        ],
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": [
+              "MASTER_SCENE",
+              "EXTERIOR_SHELL",
+              "INTERIOR_GROUND",
+              "INTERIOR_FIRST",
+              "INTERIOR_TERRACE",
+              "PREVIEW_RENDER"
+            ]
+          },
+          "path": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "sizeBytes": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "required": [
+        "triangleCount",
+        "meshCount",
+        "drawCallEstimate",
+        "materialCount",
+        "estimatedVramMB",
+        "boundingBoxMeters"
+      ],
+      "properties": {
+        "triangleCount": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "meshCount": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "drawCallEstimate": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "materialCount": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "estimatedVramMB": {
+          "type": "number",
+          "minimum": 0
+        },
+        "boundingBoxMeters": {
+          "type": "object",
+          "required": [
+            "width",
+            "height",
+            "depth"
+          ],
+          "properties": {
+            "width": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "height": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "depth": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        }
+      }
+    },
+    "coordinateSystem": {
+      "type": "object",
+      "required": [
+        "upAxis",
+        "units",
+        "originPolicy"
+      ],
+      "properties": {
+        "upAxis": {
+          "type": "string",
+          "const": "+Y"
+        },
+        "units": {
+          "type": "string",
+          "const": "meters"
+        },
+        "originPolicy": {
+          "type": "string"
+        }
+      }
+    },
+    "cameras": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "targetEmpty",
+          "fovVerticalDeg",
+          "near",
+          "far"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^CAM_[A-Za-z0-9_]+$"
+          },
+          "targetEmpty": {
+            "type": "string",
+            "pattern": "^TARGET_[A-Za-z0-9_]+$"
+          },
+          "fovVerticalDeg": {
+            "type": "number",
+            "minimum": 10,
+            "maximum": 120
+          },
+          "near": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "far": {
+            "type": "number",
+            "exclusiveMinimum": 1
+          }
+        }
+      }
+    },
+    "animations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "durationSec",
+          "fps",
+          "mode",
+          "affectedNodes"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^ANIM_[A-Za-z0-9_]+$"
+          },
+          "durationSec": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "fps": {
+            "type": "integer",
+            "enum": [
+              24,
+              30,
+              60
+            ]
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "loop",
+              "once",
+              "ping_pong",
+              "scrub"
+            ]
+          },
+          "affectedNodes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "interactiveElements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "nodeName",
+          "type"
+        ],
+        "properties": {
+          "nodeName": {
+            "type": "string",
+            "pattern": "^(INT|HOTSPOT)_[A-Za-z0-9_]+$"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "raycast_target",
+              "hotspot_anchor"
+            ]
+          },
+          "linkedHotspot": {
+            "type": "string"
+          },
+          "linkedAnimation": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "materials": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "workflow",
+          "extensionsUsed",
+          "textures"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^MAT_[A-Za-z0-9_]+$"
+          },
+          "workflow": {
+            "type": "string",
+            "enum": [
+              "metallic_roughness",
+              "emissive_only",
+              "transmission"
+            ]
+          },
+          "extensionsUsed": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "textures": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "knownLimitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

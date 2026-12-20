@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Object Mapping Schema",
+  "type": "object",
+  "required": [
+    "version",
+    "zones",
+    "hotspots",
+    "animations"
+  ],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "zones": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "zoneId",
+          "label",
+          "floor",
+          "cameraNode",
+          "targetNode",
+          "linkedUiComponent"
+        ]
+      }
+    },
+    "hotspots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "hotspotId",
+          "blenderEmpty",
+          "raycastProxy",
+          "zoneId",
+          "linkedUiComponent"
+        ]
+      }
+    },
+    "animations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "clipName",
+          "triggerType",
+          "playMode",
+          "defaultState"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,228 @@
+{
+  "$schema": "./schemas/component-registry.schema.json",
+  "version": "1.0.0",
+  "description": "Unified Single Source of Truth for all 3D Blender Modules/Assemblies (Agent 1) and Website UI Components (Agent 2) with topological build dependencies.",
+  "components": [
+    {
+      "id": "3D_MOD_VillaShell",
+      "name": "Villa Architectural Shell",
+      "domain": "3D_MODULE",
+      "owner": "AGENT_1",
+      "priority": "P0",
+      "status": "VERIFIED",
+      "specPath": "docs/05_COMPONENT_LIBRARY/generated/3d_modules/3D_MOD_VillaShell_SPEC.md",
+      "dependsOn": [],
+      "blenderCollection": "COL_01_Architecture_Shell",
+      "estimatedTriangleBudget": 45000
+    },
+    {
+      "id": "3D_MOD_PoolAndTerrace",
+      "name": "Infinity Pool, Reflective Deck & Driveway",
+      "domain": "3D_MODULE",
+      "owner": "AGENT_1",
+      "priority": "P0",
+      "status": "VERIFIED",
+      "specPath": "docs/05_COMPONENT_LIBRARY/generated/3d_modules/3D_MOD_PoolAndTerrace_SPEC.md",
+      "dependsOn": [
+        "3D_MOD_VillaShell"
+      ],
+      "blenderCollection": "COL_05_Exterior_Hardscape_Pool",
+      "estimatedTriangleBudget": 18000
+    },
+    {
+      "id": "3D_MOD_Landscaping",
+      "name": "Tropical Palms, Courtyard Tree & Planters",
+      "domain": "3D_MODULE",
+      "owner": "AGENT_1",
+      "priority": "P1",
+      "status": "VERIFIED",
+      "specPath": "docs/05_COMPONENT_LIBRARY/generated/3d_modules/3D_MOD_Landscaping_SPEC.md",
+      "dependsOn": [
+        "3D_MOD_PoolAndTerrace"
+      ],
+      "blenderCollection": "COL_06_Landscaping_Foliage",
+      "estimatedTriangleBudget": 32000
+    },
+    {
+      "id": "3D_MOD_LivingRoomSet",
+      "name": "Living Room Set (Modular Sofa, TV Unit & Coffee Table)",
+      "domain": "3D_MODULE",
+      "owner": "AGENT_1",
+      "priority": "P0",
+      "status": "VERIFIED",
+      "specPath": "docs/05_COMPONENT_LIBRARY/generated/3d_modules/3D_MOD_LivingRoomSet_SPEC.md",
+      "dependsOn": [
+        "3D_MOD_VillaShell"
+      ],
+      "blenderCollection": "COL_02_Interior_Ground",
+      "estimatedTriangleBudget": 28000
+    },
+    {
+      "id": "3D_MOD_DiningAndKitchen",
+      "name": "Dining Set & Contemporary Kitchen Island",
+      "domain": "3D_MODULE",
+      "owner": "AGENT_1",
+      "priority": "P1",
+      "status": "VERIFIED",
+      "specPath": "docs/05_COMPONENT_LIBRARY/generated/3d_modules/3D_MOD_DiningAndKitchen_SPEC.md",
+      "dependsOn": [
+        "3D_MOD_VillaShell"
+      ],
+      "blenderCollection": "COL_02_Interior_Ground",
+      "estimatedTriangleBudget": 24000
+    },
+    {
+      "id": "3D_MOD_MasterBedroom",
+      "name": "First Floor Master Bedroom Suite",
+      "domain": "3D_MODULE",
+      "owner": "AGENT_1",
+      "priority": "P1",
+      "status": "VERIFIED",
+      "specPath": "docs/05_COMPONENT_LIBRARY/generated/3d_modules/3D_MOD_MasterBedroom_SPEC.md",
+      "dependsOn": [
+        "3D_MOD_VillaShell"
+      ],
+      "blenderCollection": "COL_03_Interior_First",
+      "estimatedTriangleBudget": 22000
+    },
+    {
+      "id": "3D_MOD_OutdoorLounge",
+      "name": "Poolside & Terrace Outdoor Furniture",
+      "domain": "3D_MODULE",
+      "owner": "AGENT_1",
+      "priority": "P1",
+      "status": "VERIFIED",
+      "specPath": "docs/05_COMPONENT_LIBRARY/generated/3d_modules/3D_MOD_OutdoorLounge_SPEC.md",
+      "dependsOn": [
+        "3D_MOD_PoolAndTerrace",
+        "3D_MOD_VillaShell"
+      ],
+      "blenderCollection": "COL_04_Interior_Terrace",
+      "estimatedTriangleBudget": 16000
+    },
+    {
+      "id": "3D_MOD_LightingFixtures",
+      "name": "Recessed LED Coves, Chandelier, Sconces & Uplights",
+      "domain": "3D_MODULE",
+      "owner": "AGENT_1",
+      "priority": "P0",
+      "status": "VERIFIED",
+      "specPath": "docs/05_COMPONENT_LIBRARY/generated/3d_modules/3D_MOD_LightingFixtures_SPEC.md",
+      "dependsOn": [
+        "3D_MOD_VillaShell",
+        "3D_MOD_PoolAndTerrace",
+        "3D_MOD_LivingRoomSet"
+      ],
+      "blenderCollection": "COL_07_Lighting_And_Emissives",
+      "estimatedTriangleBudget": 15000
+    },
+    {
+      "id": "3D_ASM_MasterVilla",
+      "name": "Master Villa Scene Assembly, Lightmaps, Cameras & Export",
+      "domain": "3D_ASSEMBLY",
+      "owner": "AGENT_1",
+      "priority": "P0",
+      "status": "VERIFIED",
+      "specPath": "docs/05_COMPONENT_LIBRARY/generated/3d_modules/3D_ASM_MasterVilla_SPEC.md",
+      "dependsOn": [
+        "3D_MOD_VillaShell",
+        "3D_MOD_PoolAndTerrace",
+        "3D_MOD_Landscaping",
+        "3D_MOD_LivingRoomSet",
+        "3D_MOD_DiningAndKitchen",
+        "3D_MOD_MasterBedroom",
+        "3D_MOD_OutdoorLounge",
+        "3D_MOD_LightingFixtures"
+      ],
+      "blenderCollection": "COL_08_Cameras_Hotspots_Triggers",
+      "estimatedTriangleBudget": 200000
+    },
+    {
+      "id": "UI_CMP_3DViewportCanvas",
+      "name": "Core Three.js / R3F 3D Viewport & Rendering Pipeline",
+      "domain": "UI_COMPONENT",
+      "owner": "AGENT_2",
+      "priority": "P0",
+      "status": "VERIFIED",
+      "specPath": "docs/05_COMPONENT_LIBRARY/generated/ui_components/UI_CMP_3DViewportCanvas_SPEC.md",
+      "dependsOn": [
+        "3D_ASM_MasterVilla"
+      ]
+    },
+    {
+      "id": "UI_CMP_LoadingScreen",
+      "name": "Twilight Luxury Asset Preloader & Progress Overlay",
+      "domain": "UI_COMPONENT",
+      "owner": "AGENT_2",
+      "priority": "P0",
+      "status": "SPECIFIED",
+      "specPath": "docs/05_COMPONENT_LIBRARY/generated/ui_components/UI_CMP_LoadingScreen_SPEC.md",
+      "dependsOn": [
+        "UI_CMP_3DViewportCanvas"
+      ]
+    },
+    {
+      "id": "UI_CMP_HeroOverlay",
+      "name": "Opening Hero Title & Experience Entry Overlay",
+      "domain": "UI_COMPONENT",
+      "owner": "AGENT_2",
+      "priority": "P0",
+      "status": "VERIFIED",
+      "specPath": "docs/05_COMPONENT_LIBRARY/generated/ui_components/UI_CMP_HeroOverlay_SPEC.md",
+      "dependsOn": [
+        "UI_CMP_3DViewportCanvas",
+        "UI_CMP_LoadingScreen"
+      ]
+    },
+    {
+      "id": "UI_CMP_NavigationHUD",
+      "name": "Persistent Spatial Navigation Bar & Environment Controls",
+      "domain": "UI_COMPONENT",
+      "owner": "AGENT_2",
+      "priority": "P0",
+      "status": "VERIFIED",
+      "specPath": "docs/05_COMPONENT_LIBRARY/generated/ui_components/UI_CMP_NavigationHUD_SPEC.md",
+      "dependsOn": [
+        "UI_CMP_3DViewportCanvas"
+      ]
+    },
+    {
+      "id": "UI_CMP_InteractiveFloorPlan",
+      "name": "Multi-Level 2D Interactive Floor Plan Switcher (Ground / First / Terrace)",
+      "domain": "UI_COMPONENT",
+      "owner": "AGENT_2",
+      "priority": "P0",
+      "status": "VERIFIED",
+      "specPath": "docs/05_COMPONENT_LIBRARY/generated/ui_components/UI_CMP_InteractiveFloorPlan_SPEC.md",
+      "dependsOn": [
+        "UI_CMP_3DViewportCanvas",
+        "UI_CMP_NavigationHUD"
+      ]
+    },
+    {
+      "id": "UI_CMP_HotspotInspector",
+      "name": "3D Spatial Hotspot Pins & Architectural Detail Drawer",
+      "domain": "UI_COMPONENT",
+      "owner": "AGENT_2",
+      "priority": "P1",
+      "status": "SPECIFIED",
+      "specPath": "docs/05_COMPONENT_LIBRARY/generated/ui_components/UI_CMP_HotspotInspector_SPEC.md",
+      "dependsOn": [
+        "UI_CMP_3DViewportCanvas"
+      ]
+    },
+    {
+      "id": "UI_CMP_ComponentShowcasePanel",
+      "name": "Modular Component & Material Breakdown Inspector (e.g. Exploded Sofa)",
+      "domain": "UI_COMPONENT",
+      "owner": "AGENT_2",
+      "priority": "P1",
+      "status": "SPECIFIED",
+      "specPath": "docs/05_COMPONENT_LIBRARY/generated/ui_components/UI_CMP_ComponentShowcasePanel_SPEC.md",
+      "dependsOn": [
+        "UI_CMP_3DViewportCanvas",
+        "UI_CMP_HotspotInspector"
+      ]
+    }
+  ]
+}

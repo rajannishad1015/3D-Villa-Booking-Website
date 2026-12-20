@@ -1,0 +1,392 @@
+import { useEffect, useState } from 'react';
+import {
+  ChevronLeft,
+  ChevronRight,
+  DoorOpen,
+  Layers,
+  Map,
+  Moon,
+  RotateCcw,
+  SlidersHorizontal,
+  Sun,
+  X,
+} from 'lucide-react';
+import type { LoadedContracts } from '../../lib/loadContracts';
+import { useVillaStore } from '../../store/useVillaStore';
+import type { FloorLevel, LightingPreset } from '../../types/contracts';
+
+interface NavigationHUDProps {
+  contracts: LoadedContracts;
+  onResetCamera: () => void;
+}
+
+const SHORT_LABELS: Record<string, string> = {
+  ZONE_EXTERIOR_HERO: 'Exterior',
+  ZONE_POOL_DECK: 'Pool',
+  ZONE_LIVING_ROOM: 'Living',
+  ZONE_KITCHEN_DINING: 'Kitchen',
+  ZONE_MASTER_BEDROOM: 'Bedroom',
+  ZONE_TERRACE_PAVILION: 'Terrace',
+  ZONE_ARCHITECTURAL_OVERVIEW: 'Aerial',
+};
+
+function syncQuery(key: string, val: string): void {
+  if (typeof window === 'undefined') return;
+  const url = new URL(window.location.href);
+  url.searchParams.set(key, val);
+  window.history.replaceState(null, '', url.toString());
+}
+
+export function NavigationHUD({ contracts, onResetCamera }: NavigationHUDProps) {
+  const zones = contracts.objectMapping.zones;
+  const activeZoneId = useVillaStore((s) => s.activeZoneId);
+  const setActiveZone = useVillaStore((s) => s.setActiveZone);
+  const lightingPreset = useVillaStore((s) => s.lightingPreset);
+  const setLightingPreset = useVillaStore((s) => s.setLightingPreset);
+  const isFloorPlanOpen = useVillaStore((s) => s.isFloorPlanOpen);
+  const toggleFloorPlan = useVillaStore((s) => s.toggleFloorPlan);
+  const isBookingOpen = useVillaStore((s) => s.isBookingOpen);
+  const toggleBooking = useVillaStore((s) => s.toggleBooking);
+  const hasEntered = useVillaStore((s) => s.hasEnteredExperience);
+  const enterExperience = useVillaStore((s) => s.enterExperience);
+  const animationStates = useVillaStore((s) => s.animationStates);
+  const setAnimationState = useVillaStore((s) => s.setAnimationState);
+  const sofaExplodeProgress = useVillaStore((s) => s.sofaExplodeProgress);
+  const setSofaExplodeProgress = useVillaStore((s) => s.setSofaExplodeProgress);
+  const loadedChunks = useVillaStore((s) => s.loadedChunks);
+
+  const [controlsOpen, setControlsOpen] = useState(false);
+
+  const activeIdx = Math.max(
+    0,
+    zones.findIndex((z) => z.zoneId === activeZoneId),
+  );
+
+  const goToZone = (zoneId: string, floor: FloorLevel) => {
+    enterExperience();
+    setActiveZone(zoneId, floor);
+    syncQuery('zone', zoneId);
+  };
+
+  const stepZone = (delta: number) => {
+    const next = zones[(activeIdx + delta + zones.length) % zones.length];
+    if (next) goToZone(next.zoneId, next.floor);
+  };
+
+  const selectLighting = (preset: LightingPreset) => {
+    setLightingPreset(preset);
+    syncQuery('lighting', preset);
+  };
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA')) return;
+      if (e.key === 'ArrowRight') {
+        const next = zones[(activeIdx + 1) % zones.length];
+        if (next) {
+          enterExperience();
+          setActiveZone(next.zoneId, next.floor);
+          syncQuery('zone', next.zoneId);
+        }
+      } else if (e.key === 'ArrowLeft') {
+        const prev = zones[(activeIdx - 1 + zones.length) % zones.length];
+        if (prev) {
+          enterExperience();
+          setActiveZone(prev.zoneId, prev.floor);
+          syncQuery('zone', prev.zoneId);
+        }
+      } else if (e.key === 'Escape') {
+        toggleFloorPlan(false);
+        toggleBooking(false);
+        setControlsOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [activeIdx, enterExperience, setActiveZone, toggleBooking, toggleFloorPlan, zones]);
+
+  const garageOpen = animationStates.ANIM_GarageDoor_Open === 'OPEN';
+  const glassOpen = animationStates.ANIM_SlidingGlass_Open === 'OPEN';
+  const isDay = lightingPreset === 'daylight';
+  const allLoaded = Object.keys(loadedChunks).length >= contracts.projectConfig.assetDeliveryStrategy.chunks.length;
+
+  return (
+    <div
+      className="pointer-events-none fixed inset-0 flex flex-col justify-between"
+      style={{ zIndex: 'var(--z-hud-navigation)' }}
+    >
+      {/* Clean Minimal Top Bar */}
+      <div className="flex items-center justify-between gap-2 p-4 md:px-7 md:py-5">
+        <button
+          type="button"
+          onClick={() => goToZone('ZONE_EXTERIOR_HERO', 'EXTERIOR')}
+          className="hud-glass pointer-events-auto inline-flex cursor-pointer items-center gap-2.5 rounded-full px-3.5 py-2 transition"
+          style={{ color: 'var(--color-text-primary)' }}
+          aria-label="Go to Exterior Hero view"
+        >
+          <span
+            className="h-2 w-2 rounded-full"
+            style={{ background: 'var(--color-text-accent-gold)' }}
+            aria-hidden="true"
+          />
+          <span className="font-display text-base font-medium tracking-[0.12em] uppercase">
+            Luxury Villa
+          </span>
+        </button>
+
+        <div className="pointer-events-auto flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              enterExperience();
+              toggleFloorPlan();
+            }}
+            aria-pressed={isFloorPlanOpen}
+            className="hud-glass inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.14em] uppercase transition"
+            style={{
+              color: isFloorPlanOpen ? 'var(--color-text-accent-gold)' : 'var(--color-text-primary)',
+              borderColor: isFloorPlanOpen
+                ? 'var(--color-surfaces-hud-border-active)'
+                : 'var(--color-surfaces-hud-border-subtle)',
+            }}
+          >
+            <Map className="h-3.5 w-3.5" aria-hidden="true" />
+            <span className="hidden sm:inline">Floor Plan</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              enterExperience();
+              setControlsOpen((v) => !v);
+            }}
+            aria-pressed={controlsOpen}
+            className="hud-glass inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.14em] uppercase transition"
+            style={{
+              color: controlsOpen ? 'var(--color-text-accent-gold)' : 'var(--color-text-primary)',
+              borderColor: controlsOpen
+                ? 'var(--color-surfaces-hud-border-active)'
+                : 'var(--color-surfaces-hud-border-subtle)',
+            }}
+          >
+            <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
+            <span className="hidden sm:inline">Controls</span>
+          </button>
+
+          <div
+            role="group"
+            aria-label="Lighting mode"
+            className="hud-glass inline-flex items-center gap-0.5 rounded-full p-1"
+          >
+            <button
+              type="button"
+              onClick={() => selectLighting('daylight')}
+              aria-pressed={isDay}
+              className="inline-flex min-h-[30px] cursor-pointer items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold tracking-[0.12em] uppercase transition"
+              style={{
+                background: isDay ? 'var(--color-brand-palette-warm-ivory)' : 'transparent',
+                color: isDay ? 'var(--color-text-inverse)' : 'var(--color-text-secondary)',
+              }}
+            >
+              <Sun className="h-3.5 w-3.5" aria-hidden="true" />
+              <span className="hidden md:inline">Day</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => selectLighting('twilight')}
+              aria-pressed={!isDay}
+              className="inline-flex min-h-[30px] cursor-pointer items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold tracking-[0.12em] uppercase transition"
+              style={{
+                background: !isDay ? 'var(--color-surfaces-hud-glass-elevated)' : 'transparent',
+                color: !isDay ? 'var(--color-text-accent-gold)' : 'var(--color-text-secondary)',
+              }}
+            >
+              <Moon className="h-3.5 w-3.5" aria-hidden="true" />
+              <span className="hidden md:inline">Night</span>
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onClick={onResetCamera}
+            aria-label="Reset camera view"
+            className="hud-glass hidden h-[38px] w-[38px] cursor-pointer items-center justify-center rounded-full transition sm:inline-flex"
+            style={{ color: 'var(--color-text-secondary)' }}
+          >
+            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              enterExperience();
+              setControlsOpen(false);
+              toggleBooking(true);
+            }}
+            aria-pressed={isBookingOpen}
+            className="inline-flex min-h-[38px] cursor-pointer items-center rounded-full px-4 py-1.5 text-[11px] font-semibold tracking-[0.14em] uppercase transition"
+            style={{
+              background: 'var(--color-brand-palette-amber-wood)',
+              color: 'var(--color-text-inverse)',
+            }}
+          >
+            Book Stay
+          </button>
+        </div>
+      </div>
+
+      {/* Expandable Scene Controls Drawer (Real Blender Animations!) */}
+      {controlsOpen ? (
+        <aside
+          aria-label="Interactive villa controls"
+          className="hud-glass-elevated pointer-events-auto fixed top-18 right-4 flex w-64 flex-col gap-3 rounded-[var(--radius-lg)] p-4 md:top-20 md:right-7"
+          style={{ zIndex: 'var(--z-inspector-drawer)' }}
+        >
+          <div className="flex items-center justify-between">
+            <span className="font-mono text-[11px] font-medium tracking-[0.14em] uppercase" style={{ color: 'var(--color-text-accent-gold)' }}>
+              Doors &amp; Sofa
+            </span>
+            <button
+              type="button"
+              onClick={() => setControlsOpen(false)}
+              aria-label="Close controls"
+              className="cursor-pointer rounded-full p-1"
+              style={{ color: 'var(--color-text-secondary)' }}
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onClick={() =>
+              setAnimationState('ANIM_GarageDoor_Open', garageOpen ? 'CLOSED' : 'OPEN')
+            }
+            aria-pressed={garageOpen}
+            className="flex cursor-pointer items-center justify-between rounded-[var(--radius-md)] px-3 py-2 text-xs font-medium transition"
+            style={{
+              background: garageOpen ? 'rgba(200, 138, 75, 0.2)' : 'rgba(255,255,255,0.04)',
+              border: `1px solid ${garageOpen ? 'var(--color-surfaces-hud-border-active)' : 'var(--color-surfaces-hud-border-subtle)'}`,
+              color: 'var(--color-text-primary)',
+            }}
+          >
+            <span className="inline-flex items-center gap-2">
+              <DoorOpen className="h-3.5 w-3.5" />
+              Garage Door
+            </span>
+            <span className="font-mono text-[10px] uppercase" style={{ color: 'var(--color-text-accent-gold)' }}>
+              {garageOpen ? 'Open' : 'Closed'}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() =>
+              setAnimationState('ANIM_SlidingGlass_Open', glassOpen ? 'CLOSED' : 'OPEN')
+            }
+            aria-pressed={glassOpen}
+            className="flex cursor-pointer items-center justify-between rounded-[var(--radius-md)] px-3 py-2 text-xs font-medium transition"
+            style={{
+              background: glassOpen ? 'rgba(200, 138, 75, 0.2)' : 'rgba(255,255,255,0.04)',
+              border: `1px solid ${glassOpen ? 'var(--color-surfaces-hud-border-active)' : 'var(--color-surfaces-hud-border-subtle)'}`,
+              color: 'var(--color-text-primary)',
+            }}
+          >
+            <span className="inline-flex items-center gap-2">
+              <Layers className="h-3.5 w-3.5" />
+              Sliding Glass
+            </span>
+            <span className="font-mono text-[10px] uppercase" style={{ color: 'var(--color-text-accent-gold)' }}>
+              {glassOpen ? 'Open' : 'Closed'}
+            </span>
+          </button>
+
+          <div className="flex flex-col gap-1.5 pt-1">
+            <div className="flex items-center justify-between text-xs">
+              <label htmlFor="sofa-explode-slider" style={{ color: 'var(--color-text-primary)' }}>
+                Sofa Breakdown
+              </label>
+              <span className="font-mono text-[10px]" style={{ color: 'var(--color-text-accent-gold)' }}>
+                {Math.round(sofaExplodeProgress * 100)}%
+              </span>
+            </div>
+            <input
+              id="sofa-explode-slider"
+              type="range"
+              min={0}
+              max={100}
+              value={Math.round(sofaExplodeProgress * 100)}
+              onChange={(e) => {
+                enterExperience();
+                setSofaExplodeProgress(Number(e.target.value) / 100);
+                if (activeZoneId !== 'ZONE_LIVING_ROOM' && Number(e.target.value) > 5) {
+                  goToZone('ZONE_LIVING_ROOM', 'GROUND');
+                }
+              }}
+              className="w-full cursor-pointer accent-[#C88A4B]"
+            />
+          </div>
+        </aside>
+      ) : null}
+
+      {/* Persistent Bottom Room Dock — Explore ALL 7 Rooms Directly */}
+      <div className="flex flex-col items-center gap-2 px-3 pb-4 md:pb-6">
+        {!allLoaded && hasEntered ? (
+          <span
+            className="hud-glass rounded-full px-3 py-1 font-mono text-[10px] tracking-[0.14em] uppercase"
+            style={{ color: 'var(--color-text-secondary)' }}
+          >
+            Loading interior rooms...
+          </span>
+        ) : null}
+
+        <nav
+          aria-label="Villa rooms and views"
+          className="hud-glass pointer-events-auto flex max-w-full items-center gap-1 overflow-x-auto rounded-full p-1.5"
+          style={{ overscrollBehaviorX: 'contain' }}
+        >
+          <button
+            type="button"
+            onClick={() => stepZone(-1)}
+            aria-label="Previous room"
+            className="hidden h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full transition sm:inline-flex"
+            style={{ color: 'var(--color-text-secondary)' }}
+          >
+            <ChevronLeft className="h-4 w-4" />
+          </button>
+
+          {zones.map((zone) => {
+            const active = zone.zoneId === activeZoneId;
+            return (
+              <button
+                key={zone.zoneId}
+                type="button"
+                onClick={() => goToZone(zone.zoneId, zone.floor)}
+                aria-current={active ? 'location' : undefined}
+                className="min-h-[38px] shrink-0 cursor-pointer whitespace-nowrap rounded-full px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.12em] uppercase transition-all"
+                style={{
+                  background: active ? 'var(--color-surfaces-hud-glass-elevated)' : 'transparent',
+                  color: active ? 'var(--color-text-accent-gold)' : 'var(--color-text-secondary)',
+                  border: `1px solid ${active ? 'var(--color-surfaces-hud-border-active)' : 'transparent'}`,
+                }}
+              >
+                {SHORT_LABELS[zone.zoneId] ?? zone.label}
+              </button>
+            );
+          })}
+
+          <button
+            type="button"
+            onClick={() => stepZone(1)}
+            aria-label="Next room"
+            className="hidden h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full transition sm:inline-flex"
+            style={{ color: 'var(--color-text-secondary)' }}
+          >
+            <ChevronRight className="h-4 w-4" />
+          </button>
+        </nav>
+      </div>
+    </div>
+  );
+}

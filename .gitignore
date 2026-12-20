@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+web/node_modules/
+.pnp/
+.pnp.js
+
+# Build & Runtime Generated Outputs
+web/dist/
+web/public/assets/
+web/public/decoders/
+*.tsbuildinfo
+
+# Superseded Blender Exports (keep active release v1.1.1 tracked)
+artifacts/blender_exports/v1.0.0/
+artifacts/blender_exports/v1.1.0/
+
+# Blender Auto-Backups & Cache
+blender_src/*.blend1
+blender_src/*.blend2
+blender_src/*.blend@
+__pycache__/
+*.py[cod]
+
+# Environment & Local Secrets
+.env
+.env.*
+!.env.example
+
+# Logs & OS Files
+*.log
+npm-debug.log*
+pnpm-debug.log*
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/*
+!.vscode/extensions.json
+.idea/
