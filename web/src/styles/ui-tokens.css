@@ -1,0 +1,35 @@
+:root {
+  /* Semantic component surfaces & borders (kept separate from generated tokens.css) */
+  --color-drawer-surface: rgba(13, 16, 22, 0.94);
+  --color-input-surface: rgba(11, 14, 20, 0.65);
+  --color-chip-surface: rgba(255, 255, 255, 0.05);
+  --color-chip-surface-subtle: rgba(255, 255, 255, 0.04);
+  --color-chip-surface-quiet: rgba(255, 255, 255, 0.03);
+  --color-accent-tint: rgba(200, 138, 75, 0.2);
+  --color-accent-tint-svg: rgba(200, 138, 75, 0.22);
+  --color-success-tint: rgba(91, 154, 110, 0.12);
+  --color-success-border: rgba(91, 154, 110, 0.45);
+  --color-svg-room-fill: rgba(243, 229, 208, 0.05);
+  --color-svg-room-stroke: rgba(243, 229, 208, 0.22);
+  --color-capsule-border: rgba(243, 229, 208, 0.16);
+  --color-badge-border: rgba(243, 229, 208, 0.18);
+  --color-badge-bg-day: rgba(14, 22, 34, 0.42);
+  --color-badge-bg-night: rgba(11, 14, 20, 0.46);
+  --color-text-on-image: rgba(247, 243, 236, 0.92);
+  --color-text-on-image-muted: rgba(247, 243, 236, 0.78);
+  --color-text-on-image-whisper: rgba(247, 243, 236, 0.68);
+  --color-hairline-light: rgba(247, 243, 236, 0.16);
+
+  /* Layered cinema hero scrims & shadows */
+  --scrim-hero-top-day: linear-gradient(180deg, rgba(14, 24, 38, 0.56) 0%, rgba(14, 24, 38, 0.22) 55%, rgba(14, 24, 38, 0) 100%);
+  --scrim-hero-top-night: linear-gradient(180deg, rgba(11, 14, 20, 0.62) 0%, rgba(11, 14, 20, 0.20) 55%, rgba(11, 14, 20, 0) 100%);
+  --scrim-hero-bottom: linear-gradient(0deg, rgba(11, 14, 20, 0.68) 0%, rgba(11, 14, 20, 0.22) 52%, rgba(11, 14, 20, 0) 100%);
+  --scrim-hero-vignette: radial-gradient(ellipse 78% 72% at 50% 52%, rgba(11, 14, 20, 0) 58%, rgba(11, 14, 20, 0.34) 100%);
+  --scrim-hero-horizon: radial-gradient(ellipse 55% 28% at 14% 48%, rgba(232, 168, 114, 0.28) 0%, rgba(232, 168, 114, 0) 75%);
+  --shadow-drawer: -16px 0 48px rgba(6, 8, 12, 0.52);
+  --shadow-cta: 0 10px 30px rgba(11, 14, 20, 0.28);
+  --shadow-pill: 0 8px 24px rgba(11, 14, 20, 0.25);
+  --shadow-text-hero-day: 0 2px 22px rgba(14, 24, 38, 0.56);
+  --shadow-text-hero-night: 0 2px 26px rgba(11, 14, 20, 0.7);
+  --shadow-text-subtle: 0 1px 12px rgba(11, 14, 20, 0.65);
+}

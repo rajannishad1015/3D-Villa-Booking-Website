@@ -31,6 +31,9 @@ const FLOOR_ROOMS: Record<'GROUND' | 'FIRST' | 'TERRACE', RoomHotspot[]> = {
   ],
 };
 
+const CTRL_FOCUS =
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-text-accent-gold)] focus-visible:ring-offset-1 focus-visible:ring-offset-[var(--color-surfaces-canvas-backdrop)] disabled:cursor-not-allowed disabled:opacity-50';
+
 export function InteractiveFloorPlan() {
   const isOpen = useVillaStore((s) => s.isFloorPlanOpen);
   const toggleFloorPlan = useVillaStore((s) => s.toggleFloorPlan);
@@ -44,34 +47,50 @@ export function InteractiveFloorPlan() {
 
   const rooms = FLOOR_ROOMS[tab];
 
+  const selectRoom = (room: RoomHotspot) => {
+    enterExperience();
+    setActiveZone(room.zoneId, room.floor);
+    if (window.innerWidth < 768) toggleFloorPlan(false);
+  };
+
   return (
     <aside
       aria-label="Interactive floor plan"
-      className="hud-glass-elevated pointer-events-auto fixed top-18 left-4 w-[calc(100vw-2rem)] max-w-sm rounded-[var(--radius-lg)] p-4 md:top-20 md:left-7"
+      className="hud-glass-elevated pointer-events-auto fixed top-18 left-4 w-[calc(100vw-2rem)] max-w-sm rounded-[var(--radius-lg)] p-4 select-none md:top-20 md:left-7"
       style={{ zIndex: 'var(--z-floor-plan-panel)' }}
     >
       <div className="mb-3 flex items-center justify-between">
-        <h2 className="font-mono text-[11px] font-semibold tracking-[0.14em] uppercase" style={{ color: 'var(--color-text-accent-gold)' }}>
+        <h2
+          className="font-mono text-xs font-semibold tracking-widest uppercase"
+          style={{ color: 'var(--color-text-accent-gold)' }}
+        >
           Floor Plan
         </h2>
         <button
           type="button"
           onClick={() => toggleFloorPlan(false)}
           aria-label="Close floor plan"
-          className="cursor-pointer rounded-full p-1"
+          className={`inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full transition hover:bg-white/10 active:scale-95 ${CTRL_FOCUS}`}
           style={{ color: 'var(--color-text-secondary)' }}
         >
-          <X className="h-4 w-4" />
+          <X className="h-4 w-4" aria-hidden="true" />
         </button>
       </div>
 
-      <div className="mb-3 grid grid-cols-3 gap-1 rounded-full p-1" style={{ background: 'rgba(255,255,255,0.04)' }}>
+      <div
+        role="tablist"
+        aria-label="Villa floor levels"
+        className="mb-3 grid grid-cols-3 gap-1 rounded-full p-1"
+        style={{ background: 'var(--color-chip-surface-subtle)' }}
+      >
         {(['GROUND', 'FIRST', 'TERRACE'] as const).map((lvl) => (
           <button
             key={lvl}
             type="button"
+            role="tab"
+            aria-selected={tab === lvl}
             onClick={() => setTab(lvl)}
-            className="cursor-pointer rounded-full py-1.5 text-[10px] font-semibold tracking-[0.12em] uppercase transition"
+            className={`cursor-pointer rounded-full py-1.5 text-[11px] font-semibold tracking-[0.12em] uppercase transition hover:opacity-100 active:scale-[0.98] ${CTRL_FOCUS}`}
             style={{
               background: tab === lvl ? 'var(--color-surfaces-hud-glass-primary)' : 'transparent',
               color: tab === lvl ? 'var(--color-text-accent-gold)' : 'var(--color-text-secondary)',
@@ -83,17 +102,26 @@ export function InteractiveFloorPlan() {
         ))}
       </div>
 
-      <svg viewBox="0 0 316 270" className="w-full rounded-[var(--radius-md)]" style={{ background: 'rgba(11,14,20,0.65)' }}>
+      <svg
+        viewBox="0 0 316 270"
+        className="w-full rounded-[var(--radius-md)]"
+        style={{ background: 'var(--color-input-surface)' }}
+      >
         {rooms.map((r) => {
           const active = activeZoneId === r.zoneId;
           return (
             <g
               key={`${tab}-${r.label}`}
-              className="cursor-pointer"
-              onClick={() => {
-                enterExperience();
-                setActiveZone(r.zoneId, r.floor);
-                if (window.innerWidth < 768) toggleFloorPlan(false);
+              role="button"
+              tabIndex={0}
+              aria-label={`Jump to ${r.label}`}
+              className="cursor-pointer outline-none focus-visible:opacity-90"
+              onClick={() => selectRoom(r)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  selectRoom(r);
+                }
               }}
             >
               <rect
@@ -102,15 +130,15 @@ export function InteractiveFloorPlan() {
                 width={r.w}
                 height={r.h}
                 rx={6}
-                fill={active ? 'rgba(200,138,75,0.22)' : 'rgba(243,229,208,0.05)'}
-                stroke={active ? '#E2B47A' : 'rgba(243,229,208,0.22)'}
+                fill={active ? 'var(--color-accent-tint-svg)' : 'var(--color-svg-room-fill)'}
+                stroke={active ? 'var(--color-text-accent-gold)' : 'var(--color-svg-room-stroke)'}
                 strokeWidth={active ? 1.8 : 1}
               />
               <text
                 x={r.x + r.w / 2}
                 y={r.y + r.h / 2 + 4}
                 textAnchor="middle"
-                fill={active ? '#E2B47A' : '#F7F3EC'}
+                fill={active ? 'var(--color-text-accent-gold)' : 'var(--color-text-primary)'}
                 fontSize={11}
                 fontFamily="Plus Jakarta Sans, sans-serif"
                 fontWeight={active ? 600 : 500}
@@ -122,7 +150,7 @@ export function InteractiveFloorPlan() {
         })}
       </svg>
 
-      <p className="mt-2 text-[11px]" style={{ color: 'var(--color-text-muted)' }}>
+      <p className="mt-2 text-xs" style={{ color: 'var(--color-text-muted)' }}>
         Click any room to jump inside.
       </p>
     </aside>
