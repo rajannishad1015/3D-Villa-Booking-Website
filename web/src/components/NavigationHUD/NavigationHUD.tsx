@@ -117,8 +117,8 @@ export function NavigationHUD({ contracts, onResetCamera }: NavigationHUDProps) 
       className="pointer-events-none fixed inset-0 flex flex-col justify-between select-none"
       style={{ zIndex: 'var(--z-hud-navigation)' }}
     >
-      {/* Clean Minimal Top Bar */}
-      <div className="flex items-center justify-between gap-2 p-4 md:px-8 md:py-5">
+      {/* Calm Luxury Top Bar (Burj Al Waha Inspired) */}
+      <div className="flex items-center justify-between gap-3 px-5 py-4 md:px-10 md:py-5">
         <button
           type="button"
           onClick={() => {
@@ -128,21 +128,40 @@ export function NavigationHUD({ contracts, onResetCamera }: NavigationHUDProps) 
               goToZone('ZONE_EXTERIOR_HERO', 'EXTERIOR');
             }
           }}
-          className="hud-glass pointer-events-auto inline-flex cursor-pointer items-center gap-2.5 rounded-full px-3.5 py-2 transition"
-          style={{ color: 'var(--color-text-primary)' }}
+          className={`pointer-events-auto inline-flex cursor-pointer flex-col items-start text-left transition hover:opacity-90 ${
+            hasEntered ? 'hud-glass rounded-full px-4 py-2' : 'bg-transparent'
+          }`}
+          style={{
+            color: 'var(--color-text-primary)',
+            textShadow: hasEntered ? 'none' : '0 1px 14px rgba(11,14,20,0.6)',
+          }}
           aria-label={hasEntered ? 'Return to Cinema Hero' : 'Go to Exterior Hero view'}
         >
-          <span
-            className="h-2 w-2 rounded-full"
-            style={{ background: 'var(--color-text-accent-gold)' }}
-            aria-hidden="true"
-          />
-          <span className="font-display text-base font-medium tracking-[0.12em] uppercase">
-            Luxury Villa
+          <span className="inline-flex items-center gap-2">
+            <span
+              className="h-1.5 w-1.5 rounded-full"
+              style={{ background: 'var(--color-text-accent-gold)' }}
+              aria-hidden="true"
+            />
+            <span className="font-mono text-[11px] font-medium tracking-[0.22em] uppercase">
+              Luxury Villa
+            </span>
           </span>
+          {!hasEntered ? (
+            <span
+              className="mt-0.5 pl-3.5 font-mono text-[9px] tracking-[0.2em] uppercase"
+              style={{ color: 'rgba(247, 243, 236, 0.72)' }}
+            >
+              Private Residence · 3,000 sq ft
+            </span>
+          ) : null}
         </button>
 
-        <div className="pointer-events-auto flex items-center gap-2">
+        {/* Unified Segmented Center Capsule */}
+        <div
+          className="hud-glass pointer-events-auto flex items-center gap-0.5 rounded-full p-1"
+          style={{ borderColor: 'rgba(243, 229, 208, 0.16)' }}
+        >
           <button
             type="button"
             onClick={() => {
@@ -150,12 +169,10 @@ export function NavigationHUD({ contracts, onResetCamera }: NavigationHUDProps) 
               toggleFloorPlan();
             }}
             aria-pressed={isFloorPlanOpen}
-            className="hud-glass inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.14em] uppercase transition"
+            className="inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1 text-[10px] font-semibold tracking-[0.15em] uppercase transition"
             style={{
-              color: isFloorPlanOpen ? 'var(--color-text-accent-gold)' : 'var(--color-text-primary)',
-              borderColor: isFloorPlanOpen
-                ? 'var(--color-surfaces-hud-border-active)'
-                : 'var(--color-surfaces-hud-border-subtle)',
+              background: isFloorPlanOpen ? 'var(--color-brand-palette-warm-ivory)' : 'transparent',
+              color: isFloorPlanOpen ? 'var(--color-text-inverse)' : 'var(--color-text-primary)',
             }}
           >
             <Map className="h-3.5 w-3.5" aria-hidden="true" />
@@ -169,28 +186,28 @@ export function NavigationHUD({ contracts, onResetCamera }: NavigationHUDProps) 
               setControlsOpen((v) => !v);
             }}
             aria-pressed={controlsOpen}
-            className="hud-glass inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.14em] uppercase transition"
+            className="inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1 text-[10px] font-semibold tracking-[0.15em] uppercase transition"
             style={{
-              color: controlsOpen ? 'var(--color-text-accent-gold)' : 'var(--color-text-primary)',
-              borderColor: controlsOpen
-                ? 'var(--color-surfaces-hud-border-active)'
-                : 'var(--color-surfaces-hud-border-subtle)',
+              background: controlsOpen ? 'var(--color-brand-palette-warm-ivory)' : 'transparent',
+              color: controlsOpen ? 'var(--color-text-inverse)' : 'var(--color-text-primary)',
             }}
           >
             <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
             <span className="hidden sm:inline">Controls</span>
           </button>
 
+          <span className="mx-1 h-4 w-px bg-white/15" aria-hidden="true" />
+
           <div
             role="group"
             aria-label="Lighting mode"
-            className="hud-glass inline-flex items-center gap-0.5 rounded-full p-1"
+            className="inline-flex items-center gap-0.5"
           >
             <button
               type="button"
               onClick={() => selectLighting('daylight')}
               aria-pressed={isDay}
-              className="inline-flex min-h-[30px] cursor-pointer items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold tracking-[0.12em] uppercase transition"
+              className="inline-flex min-h-[34px] cursor-pointer items-center gap-1 rounded-full px-3 py-1 text-[10px] font-semibold tracking-[0.14em] uppercase transition"
               style={{
                 background: isDay ? 'var(--color-brand-palette-warm-ivory)' : 'transparent',
                 color: isDay ? 'var(--color-text-inverse)' : 'var(--color-text-secondary)',
@@ -203,10 +220,10 @@ export function NavigationHUD({ contracts, onResetCamera }: NavigationHUDProps) 
               type="button"
               onClick={() => selectLighting('twilight')}
               aria-pressed={!isDay}
-              className="inline-flex min-h-[30px] cursor-pointer items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold tracking-[0.12em] uppercase transition"
+              className="inline-flex min-h-[34px] cursor-pointer items-center gap-1 rounded-full px-3 py-1 text-[10px] font-semibold tracking-[0.14em] uppercase transition"
               style={{
-                background: !isDay ? 'var(--color-surfaces-hud-glass-elevated)' : 'transparent',
-                color: !isDay ? 'var(--color-text-accent-gold)' : 'var(--color-text-secondary)',
+                background: !isDay ? 'var(--color-brand-palette-warm-ivory)' : 'transparent',
+                color: !isDay ? 'var(--color-text-inverse)' : 'var(--color-text-secondary)',
               }}
             >
               <Moon className="h-3.5 w-3.5" aria-hidden="true" />
@@ -214,33 +231,39 @@ export function NavigationHUD({ contracts, onResetCamera }: NavigationHUDProps) 
             </button>
           </div>
 
-          <button
-            type="button"
-            onClick={onResetCamera}
-            aria-label="Reset camera view"
-            className="hud-glass hidden h-[38px] w-[38px] cursor-pointer items-center justify-center rounded-full transition sm:inline-flex"
-            style={{ color: 'var(--color-text-secondary)' }}
-          >
-            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              enterExperience();
-              setControlsOpen(false);
-              toggleBooking(true);
-            }}
-            aria-pressed={isBookingOpen}
-            className="inline-flex min-h-[38px] cursor-pointer items-center rounded-full px-4 py-1.5 text-[11px] font-semibold tracking-[0.14em] uppercase transition"
-            style={{
-              background: 'var(--color-brand-palette-amber-wood)',
-              color: 'var(--color-text-inverse)',
-            }}
-          >
-            Book Stay
-          </button>
+          {hasEntered ? (
+            <>
+              <span className="mx-1 hidden h-4 w-px bg-white/15 sm:inline-block" aria-hidden="true" />
+              <button
+                type="button"
+                onClick={onResetCamera}
+                aria-label="Reset camera view"
+                className="hidden h-[34px] w-[34px] cursor-pointer items-center justify-center rounded-full transition hover:bg-white/10 sm:inline-flex"
+                style={{ color: 'var(--color-text-secondary)' }}
+              >
+                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+            </>
+          ) : null}
         </div>
+
+        <button
+          type="button"
+          onClick={() => {
+            enterExperience();
+            setControlsOpen(false);
+            toggleBooking(true);
+          }}
+          aria-pressed={isBookingOpen}
+          className="pointer-events-auto inline-flex min-h-[38px] cursor-pointer items-center rounded-full px-5 py-2 text-[10px] font-semibold tracking-[0.18em] uppercase transition hover:scale-[1.02] hover:brightness-105"
+          style={{
+            background: 'var(--color-brand-palette-warm-ivory)',
+            color: 'var(--color-text-inverse)',
+            boxShadow: '0 8px 24px rgba(11, 14, 20, 0.25)',
+          }}
+        >
+          Book Stay
+        </button>
       </div>
 
       {/* Expandable Scene Controls Drawer (Real Blender Animations!) */}
@@ -364,18 +387,17 @@ export function NavigationHUD({ contracts, onResetCamera }: NavigationHUDProps) 
           </button>
 
           {zones.map((zone) => {
-            const active = zone.zoneId === activeZoneId;
+            const active = hasEntered && zone.zoneId === activeZoneId;
             return (
               <button
                 key={zone.zoneId}
                 type="button"
                 onClick={() => goToZone(zone.zoneId, zone.floor)}
                 aria-current={active ? 'location' : undefined}
-                className="min-h-[38px] shrink-0 cursor-pointer whitespace-nowrap rounded-full px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.12em] uppercase transition-all"
+                className="min-h-[36px] shrink-0 cursor-pointer whitespace-nowrap rounded-full px-3.5 py-1.5 text-[10px] font-semibold tracking-[0.14em] uppercase transition-all hover:text-white"
                 style={{
-                  background: active ? 'var(--color-surfaces-hud-glass-elevated)' : 'transparent',
-                  color: active ? 'var(--color-text-accent-gold)' : 'var(--color-text-secondary)',
-                  border: `1px solid ${active ? 'var(--color-surfaces-hud-border-active)' : 'transparent'}`,
+                  background: active ? 'var(--color-brand-palette-warm-ivory)' : 'transparent',
+                  color: active ? 'var(--color-text-inverse)' : 'rgba(247, 243, 236, 0.78)',
                 }}
               >
                 {SHORT_LABELS[zone.zoneId] ?? zone.label}
