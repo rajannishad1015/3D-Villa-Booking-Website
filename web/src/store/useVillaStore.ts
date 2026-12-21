@@ -32,6 +32,7 @@ export interface VillaStoreState {
   markChunkLoaded: (chunkName: string) => void;
   setShellReady: (ready: boolean) => void;
   enterExperience: () => void;
+  exitToHero: () => void;
   setActiveZone: (zoneId: string, floor?: FloorLevel) => void;
   setActiveFloor: (floor: FloorLevel) => void;
   setLightingPreset: (preset: LightingPreset) => void;
@@ -80,6 +81,14 @@ export const useVillaStore = create<VillaStoreState>((set) => ({
     set((s) => ({ loadedChunks: { ...s.loadedChunks, [chunkName]: true } })),
   setShellReady: (ready) => set({ isShellReady: ready }),
   enterExperience: () => set({ hasEnteredExperience: true }),
+  exitToHero: () =>
+    set({
+      hasEnteredExperience: false,
+      activeZoneId: 'ZONE_EXTERIOR_HERO',
+      activeFloor: 'EXTERIOR',
+      isFloorPlanOpen: false,
+      isBookingOpen: false,
+    }),
   setActiveZone: (zoneId, floor) =>
     set((s) => ({
       activeZoneId: zoneId,

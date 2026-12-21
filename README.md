@@ -15,7 +15,7 @@
 
 <img src="docs/media/demo.gif" alt="Luxury Modern Villa 3D Interactive Demo" width="100%" />
 
-<p><em>Live walkthrough captured from the running WebGL app: Night &amp; Day lighting toggle, 7 curated room tours, exploded sofa breakdown, interactive 3-level floor plans, and the private stay booking drawer.</em></p>
+<p><em>Hybrid Cinema-to-3D experience: instant photoreal Twilight &amp; Daylight Cinema Hero with smooth mouse parallax that crossfades seamlessly into the real interactive Blender 3D villa walkthrough, 7 room tours, exploded sofa breakdown, 3-level floor plans, and booking drawer.</em></p>
 
 </div>
 
@@ -23,6 +23,7 @@
 
 ## Highlights
 
+- **Hybrid Photoreal Cinema Hero → Live 3D** — Lands instantly on a pixel-matched **Golden-Hour Twilight / Daylight** photoreal hero (`villa_hero_twilight.jpg` / `villa_hero_daylight.jpg`, zero vehicles) with subtle mouse parallax and smooth **Day ↔ Night** crossfade. Clicking **Explore in 3D** or any room pill dissolves seamlessly into the real-time interactive Blender `.glb` villa.
 - **Real Blender-Authored Architecture (`v1.1.1`)** — Custom three-level contemporary villa with veined marble piers, warm recessed 3000K LED coves, floor-to-ceiling glazing, reflective infinity pool, tropical palms (`MASK` alpha cutouts), cypress colonnade, aligned L-shaped dark pebble walkway with marble curbs, bollards & garden shrubs, and a sweeping 3-tier coastal/alpine mountain backdrop.
 - **Modular Chunked `.glb` Delivery** — Streams the exterior shell first, then lazily loads environment backdrop and interior floor chunks (`Ground`, `First`, `Terrace`) for fast initial paint.
 - **7 Curated 3D Camera Zones** — Smooth damped camera flights with per-zone orbit clamps and keyboard navigation (`←` / `→` / `Escape`):
@@ -142,7 +143,7 @@ pnpm run preview              # Preview built bundle locally
 └── web/                          # React 19 + R3F + TypeScript web application
     ├── scripts/                  # sync-assets, generate-tokens, validate-contracts, validate-glb
     └── src/
-        ├── components/           # HeroOverlay, NavigationHUD, InteractiveFloorPlan, BookingDrawer, ViewportCanvas
+        ├── components/           # CinemaHero, HeroOverlay, NavigationHUD, InteractiveFloorPlan, BookingDrawer, ViewportCanvas
         ├── engine/               # SceneLoader, CameraRig, LightingRig, PoolReflector, PostProcessingRig, InteractionManager
         ├── store/                # Zustand state store
         └── styles/               # Generated design token CSS variables
@@ -166,7 +167,7 @@ pnpm run preview              # Preview built bundle locally
 ## Notes & Scope
 
 - **Static Frontend Demo:** Per `ADR-006`, `backendEnabled: false` — the **Book Private Stay** drawer runs in transparent local preview mode (stores inquiry drafts in `localStorage` with a generated `VLA-XXXXXX` reference ID; no real payment gateway, server, or invented pricing).
-- **Zero-Unverified Assets:** Self-hosted Draco & Basis decoders are synced automatically from `three` during `pnpm run sync:assets`.
+- **Zero-Unverified Assets:** Self-hosted Draco & Basis decoders are synced automatically from `three` during `pnpm run sync:assets`. Cinema Hero concept renders (`web/public/hero/`) are logged transparently in [`docs/11_DEPLOYMENT_AND_MAINTENANCE/THIRD_PARTY_LICENSES.md`](docs/11_DEPLOYMENT_AND_MAINTENANCE/THIRD_PARTY_LICENSES.md).
 
 ---
 

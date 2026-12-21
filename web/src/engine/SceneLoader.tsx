@@ -78,13 +78,14 @@ function registerAndTuneGltf(gltf: GLTF, registry: SceneNodeRegistry, chunkName:
         rawMat.side = THREE.DoubleSide;
       } else if (rawMat.name === 'MAT_Glass_ArchitecturalClear') {
         rawMat.transparent = true;
-        rawMat.opacity = 0.20;
-        rawMat.roughness = 0.03;
-        rawMat.metalness = 0.08;
+        rawMat.opacity = 0.28;
+        rawMat.roughness = 0.02;
+        rawMat.metalness = 0.16;
+        rawMat.envMapIntensity = 2.0;
         rawMat.depthWrite = false;
         rawMat.side = THREE.DoubleSide;
       } else if (rawMat.name === 'MAT_Marble_TerraceGloss') {
-        rawMat.envMapIntensity = 1.35;
+        rawMat.envMapIntensity = 1.5;
       }
       rawMat.needsUpdate = true;
     }

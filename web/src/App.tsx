@@ -3,6 +3,7 @@ import { useLoadedContracts } from './lib/loadContracts';
 import { createEmptyRegistry } from './engine/sceneRegistry';
 import { useVillaStore } from './store/useVillaStore';
 import { ViewportCanvas } from './components/ViewportCanvas/ViewportCanvas';
+import { CinemaHero } from './components/CinemaHero/CinemaHero';
 import { HeroOverlay } from './components/HeroOverlay/HeroOverlay';
 import { NavigationHUD } from './components/NavigationHUD/NavigationHUD';
 import { InteractiveFloorPlan } from './components/InteractiveFloorPlan/InteractiveFloorPlan';
@@ -55,6 +56,7 @@ export function App() {
   return (
     <>
       <ViewportCanvas contracts={contracts} registry={registry} resetToken={resetToken} />
+      <CinemaHero />
       <HeroOverlay />
       <InteractiveFloorPlan />
       <NavigationHUD contracts={contracts} onResetCamera={() => setResetToken((n) => n + 1)} />

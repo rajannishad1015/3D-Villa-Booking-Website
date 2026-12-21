@@ -9,7 +9,9 @@
 |---|---|---|---|---|---|
 | `twilight_bluehour_1k.hdr` | HDRI Environment | *[Populate verified CC0 source before use]* | *[TBD — CC0 Required]* | No / Yes | *[Pending]* |
 | `clear_coastal_day_1k.hdr` | HDRI Environment | *[Populate verified CC0 source before use]* | *[TBD — CC0 Required]* | No / Yes | *[Pending]* |
-| *PBR Texture Sets (Marble, Wood, Linen, Foliage)* | PBR Maps | *[Populate verified source or "Authored in Blender" per texture]* | *[TBD]* | — | *[Pending]* |
+| *PBR Texture Sets (Marble, Wood, Linen, Foliage)* | PBR Maps | Authored procedurally in Blender / Python (`scripts/`) | Project Original | No | 2026-12-20 |
+| `web/public/hero/villa_hero_twilight.jpg` | Cinema Hero Backdrop (Twilight) | AI-generated architectural concept render (Nano Banana / `image-generator`, seeded from project layout, no vehicles/logos) | Generated Project Asset | No | 2026-12-21 |
+| `web/public/hero/villa_hero_daylight.jpg` | Cinema Hero Backdrop (Daylight) | AI-generated exact-angle daylight match (Nano Banana / `image-generator`, matched to Twilight hero) | Generated Project Asset | No | 2026-12-21 |
 
 ---
 

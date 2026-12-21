@@ -55,9 +55,9 @@ export function LightingRig({ preset, gpuTier, sceneConfig, registry }: Lighting
   useEffect(() => {
     scene.background = skyTex;
     scene.fog = new THREE.Fog(
-      preset === 'twilight' ? '#33314A' : '#BBD4EA',
-      preset === 'twilight' ? 95 : 115,
-      preset === 'twilight' ? 360 : 390,
+      preset === 'twilight' ? '#4C4355' : '#C8DCEF',
+      preset === 'twilight' ? 58 : 72,
+      preset === 'twilight' ? 255 : 290,
     );
     scene.environmentIntensity = activeCfg.environmentIntensity;
     gl.toneMapping = THREE.ACESFilmicToneMapping;

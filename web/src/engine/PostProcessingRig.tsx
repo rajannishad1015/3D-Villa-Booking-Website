@@ -1,4 +1,4 @@
-import { EffectComposer, Bloom, SMAA } from '@react-three/postprocessing';
+import { EffectComposer, Bloom, SMAA, Vignette } from '@react-three/postprocessing';
 import type { GpuTier, LightingPreset, SceneConfiguration } from '../types/contracts';
 
 interface PostProcessingRigProps {
@@ -25,6 +25,7 @@ export function PostProcessingRig({ gpuTier, preset, sceneConfig }: PostProcessi
         luminanceSmoothing={bloomCfg.luminanceSmoothing}
         intensity={intensity}
       />
+      <Vignette offset={0.28} darkness={preset === 'twilight' ? 0.42 : 0.22} />
       {enableSmaa ? <SMAA /> : <></>}
     </EffectComposer>
   );

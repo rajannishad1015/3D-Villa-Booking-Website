@@ -49,6 +49,7 @@ export function NavigationHUD({ contracts, onResetCamera }: NavigationHUDProps) 
   const toggleBooking = useVillaStore((s) => s.toggleBooking);
   const hasEntered = useVillaStore((s) => s.hasEnteredExperience);
   const enterExperience = useVillaStore((s) => s.enterExperience);
+  const exitToHero = useVillaStore((s) => s.exitToHero);
   const animationStates = useVillaStore((s) => s.animationStates);
   const setAnimationState = useVillaStore((s) => s.setAnimationState);
   const sofaExplodeProgress = useVillaStore((s) => s.sofaExplodeProgress);
@@ -113,17 +114,23 @@ export function NavigationHUD({ contracts, onResetCamera }: NavigationHUDProps) 
 
   return (
     <div
-      className="pointer-events-none fixed inset-0 flex flex-col justify-between"
+      className="pointer-events-none fixed inset-0 flex flex-col justify-between select-none"
       style={{ zIndex: 'var(--z-hud-navigation)' }}
     >
       {/* Clean Minimal Top Bar */}
-      <div className="flex items-center justify-between gap-2 p-4 md:px-7 md:py-5">
+      <div className="flex items-center justify-between gap-2 p-4 md:px-8 md:py-5">
         <button
           type="button"
-          onClick={() => goToZone('ZONE_EXTERIOR_HERO', 'EXTERIOR')}
+          onClick={() => {
+            if (hasEntered) {
+              exitToHero();
+            } else {
+              goToZone('ZONE_EXTERIOR_HERO', 'EXTERIOR');
+            }
+          }}
           className="hud-glass pointer-events-auto inline-flex cursor-pointer items-center gap-2.5 rounded-full px-3.5 py-2 transition"
           style={{ color: 'var(--color-text-primary)' }}
-          aria-label="Go to Exterior Hero view"
+          aria-label={hasEntered ? 'Return to Cinema Hero' : 'Go to Exterior Hero view'}
         >
           <span
             className="h-2 w-2 rounded-full"
